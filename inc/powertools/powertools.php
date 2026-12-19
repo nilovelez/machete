@@ -104,7 +104,8 @@ if ( in_array( 'move_scripts_footer', $this->settings, true ) ) {
 }
 
 // Defer all JS.
-if ( in_array( 'defer_all_scripts', $this->settings, true ) ) {
+// Frontend only: the admin and the login page have inline scripts that need their dependencies loaded first.
+if ( in_array( 'defer_all_scripts', $this->settings, true ) && ! is_admin() && 'wp-login.php' !== $GLOBALS['pagenow'] ) {
 	add_filter(
 		'script_loader_tag',
 		function ( $tag ) {

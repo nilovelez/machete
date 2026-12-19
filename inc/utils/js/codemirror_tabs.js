@@ -1,51 +1,67 @@
-(function($, wp){
+/**
+ * Tabs of the "Analytics and Custom Code" page. Each code tab opens its textarea with the
+ * WordPress code editor (wp.codeEditor); only the editor of the visible tab is kept.
+ *
+ * @package WordPress
+ * @subpackage Machete
+ */
 
-	var machete_utils = {
-		editor: {},
-		tabs: [],
-		current_tab: '#machete-tabs-tracking'
-	};
+( function ( wp ) {
+	'use strict';
 
-	$( '#machete-tabs a' ).each(
-		function() {
-			machete_utils.tabs[ $( this ).attr( 'href' ) ] = {};
-		}
-	);
+	var tabs_nav    = document.getElementById( 'machete-tabs' );
+	var tab_links   = tabs_nav.querySelectorAll( 'a' );
+	var tabs        = {};
+	var editor      = null;
+	var current_tab = '#machete-tabs-tracking';
 
-	if ( window.location.hash && ( machete_utils.tabs[ window.location.hash ] ) ) {
-		machete_utils.current_tab = window.location.hash;
+	tab_links.forEach( function ( link ) {
+		tabs[ link.getAttribute( 'href' ) ] = true;
+	} );
+
+	if ( window.location.hash && tabs[ window.location.hash ] ) {
+		current_tab = window.location.hash;
 	}
 
-	updateTabs = function() {
-		// console.log(machete_utils.current_tab);
-		window.location.hash = machete_utils.current_tab;
-		$( '#machete-tabs a' ).removeClass( 'nav-tab-active' );
-		$( '.nav-tab[href="' + machete_utils.current_tab + '"]' ).addClass( 'nav-tab-active' );
+	function update_tabs() {
+		window.location.hash = current_tab;
 
-		$( '.machete-tabs-content:not(' + machete_utils.current_tab + ')' ).hide();
-		$( machete_utils.current_tab + '.machete-tabs-content' ).show();
-		// machete-tabs-header > header_content
-		textarea_id = machete_utils.current_tab.replace( '#machete-tabs-', '' ) + '_content';
-		// console.log('textarea_id: ' + textarea_id );
-		if ( machete_utils.editor && machete_utils.editor.codemirror ) {
-			machete_utils.editor.codemirror.toTextArea();
+		tab_links.forEach( function ( link ) {
+			link.classList.toggle( 'nav-tab-active', link.getAttribute( 'href' ) === current_tab );
+		} );
+
+		document.querySelectorAll( '.machete-tabs-content' ).forEach( function ( content ) {
+			content.style.display = ( '#' + content.id === current_tab ) ? '' : 'none';
+		} );
+
+		// Only one editor at a time: turn the previous one back into its textarea.
+		if ( editor && editor.codemirror ) {
+			editor.codemirror.toTextArea();
+			editor = null;
 		}
-		if ( textarea_id != 'tracking_content' ) {
-			// la pestaña de analytics no tiene editor
-			machete_utils.editor = wp.codeEditor.initialize( textarea_id );
-			// machete_utils.editor.codemirror.doc.getValue();
+
+		// #machete-tabs-header > header_content. The tracking tab has no editor.
+		var textarea_id = current_tab.replace( '#machete-tabs-', '' ) + '_content';
+		if ( 'tracking_content' !== textarea_id ) {
+			editor = wp.codeEditor.initialize( textarea_id );
 		}
 	}
-	$( '.machete-tabs-content h2' ).hide();
-	$( '#machete-tabs' ).show().find( 'a' ).click(
-		function ( e ) {
+
+	document.querySelectorAll( '.machete-tabs-content h2' ).forEach( function ( title ) {
+		title.style.display = 'none';
+	} );
+
+	tabs_nav.style.display = '';
+	tab_links.forEach( function ( link ) {
+		link.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
-			if ( $( this ).attr( 'href' ) == machete_utils.current_tab) {
-				return; // clicked already active tab
+			if ( link.getAttribute( 'href' ) === current_tab ) {
+				return; // Already the active tab.
 			}
-			machete_utils.current_tab = $( this ).attr( 'href' );
-			updateTabs();
-		}
-	);
-	updateTabs();
-})( window.jQuery, window.wp );
+			current_tab = link.getAttribute( 'href' );
+			update_tabs();
+		} );
+	} );
+
+	update_tabs();
+}( window.wp ) );

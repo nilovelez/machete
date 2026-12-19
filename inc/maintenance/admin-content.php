@@ -112,95 +112,61 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 <script>
-
-(function($){
+( function () {
 
 	var machete_preview_base_url = '<?php echo esc_url( $this->preview_base_url ); ?>';
 	var machete_magic_base_url   = '<?php echo esc_url( $this->magic_base_url ); ?>';
 
-	var random_token = function(){
-		var chrs = '0123456789ABCDEF';
+	var magic_link   = document.getElementById( 'machete_magic_link' );
+	var copy_button  = document.getElementById( 'mct_copy_token_btn' );
+	var token_field  = document.getElementById( 'token_fld' );
+	var page_select  = document.getElementById( 'page_id_fld' );
+	var preview_link = document.getElementById( 'preview_maintenance_btn' );
+
+	var random_token = function () {
+		var chrs  = '0123456789ABCDEF';
 		var token = '';
-		for (var i = 0, n = 12; i < n; i++){
-			token += chrs.substr(Math.round(Math.random()*15),1);
+		for ( var i = 0, n = 12; i < n; i++ ) {
+			token += chrs.substr( Math.round( Math.random() * 15 ), 1 );
 		}
 		return token;
-	}
+	};
 
-	$('#mct_copy_token_btn').click(function(e){
-		navigator.clipboard.writeText( $('#machete_magic_link').attr('href') ).then(
-			() => { mct_toast_copy_token() },
-			() => { console.log('There was an error copying to clipboard.'); },
-		); 
+	var mct_toast_copy_token = function () {
+		copy_button.innerHTML = '<?php esc_html_e( 'copied to clipboard!', 'machete' ); ?>';
+		setTimeout( function () {
+			copy_button.innerHTML = '<?php esc_html_e( 'copy to clipboard', 'machete' ); ?>';
+		}, 1000 );
+	};
+
+	copy_button.addEventListener( 'click', function ( e ) {
 		e.preventDefault();
-	});
+		navigator.clipboard.writeText( magic_link.getAttribute( 'href' ) ).then(
+			mct_toast_copy_token,
+			function () {
+				console.log( 'There was an error copying to clipboard.' );
+			}
+		);
+	} );
 
-	var mct_toast_copy_token = function(){
-		$('#mct_copy_token_btn').html('<?php esc_html_e( 'copied to clipboard!', 'machete' ); ?>');
-		setTimeout(function() {
-			$('#mct_copy_token_btn').html('<?php esc_html_e( 'copy to clipboard', 'machete' ); ?>');
-		}, 1000);
-	}
-
-	$('#change_token_btn').click(function(e){
-
-		if (confirm('<?php esc_html_e( 'Are you sure you want to change the secret token?\nThis will invalidate previously-shared links.', 'machete' ); ?>')){
-			var new_token = random_token();
+	document.getElementById( 'change_token_btn' ).addEventListener( 'click', function ( e ) {
+		e.preventDefault();
+		if ( confirm( '<?php esc_html_e( 'Are you sure you want to change the secret token?\nThis will invalidate previously-shared links.', 'machete' ); ?>' ) ) {
+			var new_token     = random_token();
 			var new_magic_url = machete_magic_base_url + new_token;
 
-			$('#machete_magic_link').attr('href',new_magic_url).html(new_magic_url);
-			$('#token_fld').val(new_token);
+			magic_link.setAttribute( 'href', new_magic_url );
+			magic_link.innerHTML = new_magic_url;
+			token_field.value    = new_token;
 		}
-		e.preventDefault();
-		return;
-	});
+	} );
 
-	$('#page_id_fld').change(function(e){
-		var content_page_id = '';
-		if (content_page_id = $('#page_id_fld option:selected').val()){
-
-			$('#preview_maintenance_btn').attr('href',machete_preview_base_url+'&mct_page_id='+content_page_id);
-			console.log(content_page_id);
-		}else{
-			$('#preview_maintenance_btn').attr('href', machete_preview_base_url);
-			console.log('vacío');
-		}
-
-	});
-
-	$('button.handlediv').click(function( e ){
-		$( this ).parent().find('.hndle').click();
-	});
-
-	$('.machete-helpbox .hndle').click(function( e ){
-		var container  = $( this ).parent();
-
-		if (container.attr('data-collapsed') == 'false'){
-			close_helpbox(container);
+	page_select.addEventListener( 'change', function () {
+		if ( page_select.value ) {
+			preview_link.setAttribute( 'href', machete_preview_base_url + '&mct_page_id=' + page_select.value );
 		} else {
-			open_helpbox(container);
+			preview_link.setAttribute( 'href', machete_preview_base_url );
 		}
-
-	});
-
-	var close_helpbox  = function(elem){
-		elem.attr('data-collapsed','true');
-		elem.find('div.inside').hide();
-		elem.find('.toggle-indicator span').attr('class','dashicons dashicons-arrow-down');
-	}
-	var open_helpbox  = function(elem){
-		elem.attr('data-collapsed','false');
-		elem.find('div.inside').show();
-		elem.find('.toggle-indicator span').attr('class','dashicons dashicons-arrow-up');
-	}
-
-	$('.machete-helpbox').each(function (index){
-		close_helpbox($( this ));
-	});
-
-
-	$('#mache-maintenance-options').submit(function( e ) {
-
-	});
-})(jQuery);
+	} );
+}() );
 </script>

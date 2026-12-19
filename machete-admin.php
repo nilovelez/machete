@@ -106,6 +106,18 @@ add_action(
 					MACHETE_VERSION
 				);
 
+				// Shared behavior of the module pages (help boxes).
+				$machete_page = filter_input( INPUT_GET, 'page' );
+				if ( is_string( $machete_page ) && 0 === strpos( $machete_page, 'machete' ) ) {
+					wp_enqueue_script(
+						'machete-admin',
+						MACHETE_BASE_URL . 'js/machete-admin.js',
+						array(),
+						MACHETE_VERSION,
+						true
+					);
+				}
+
 				if ( 'toplevel_page_machete' !== $hook_suffix ) {
 					return;
 				}
