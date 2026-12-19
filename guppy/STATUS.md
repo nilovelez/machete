@@ -1,6 +1,6 @@
 # Status
 
-Version 5.4 is published on the WordPress.org plugin directory (SVN r3811543, `tags/5.4`; git tag `v5.4`). It requires PHP 8.2 and WordPress 5.9 and is tested up to WordPress 7.1. The plugin website is a one-page static site in `docs/`, deployed by `.github/workflows/pages.yml` to GitHub Pages at https://machete.nilovelez.com/ whenever `docs/` changes on master (machetewp.com is being retired). Next: enable Enforce HTTPS in the Pages settings (needs a repo admin), and the items in `BACKLOG.md` (update the Live Preview blueprint).
+Version 5.4 is published on the WordPress.org plugin directory (SVN r3811543, `tags/5.4`; git tag `v5.4`). Version 5.4.1 is ready on master and waiting for Nilo to commit it to SVN: tested up to WordPress 7.2, numbered slugs for cloned posts, "Defer all scripts" only on the frontend (not the admin or wp-login.php), and admin scripts rewritten without jQuery. Plugin Check on the 5.4.1 zip: no errors, the same 20 direct-query warnings. It requires PHP 8.2 and WordPress 5.9. The plugin website is a one-page static site in `docs/`, deployed by `.github/workflows/pages.yml` to GitHub Pages at https://machete.nilovelez.com/ whenever `docs/` changes on master (machetewp.com is being retired). Next: enable Enforce HTTPS in the Pages settings (needs a repo admin), and the items in `BACKLOG.md` (update the Live Preview blueprint).
 
 Notes:
 
@@ -10,6 +10,8 @@ Notes:
 ## Log
 
 Newest entries first. One per work session, brief.
+
+- 2026-12-19: Tested on WordPress 7.2 (no regressions). Cloned posts get numbered slugs, so the draft copy no longer hides the original. "Defer all scripts" limited to the frontend. Rewrote every Machete admin script in plain JavaScript; WordPress core handles the check-all boxes, and the cookie default texts are JSON encoded (fixes translations with apostrophes). Prepared 5.4.1 and merged it into master. Still open: a core ticket to drop jQuery and underscore from `wp.codeEditor`.
 
 - 2026-11-19: Website review: Modules dropdown in the menu, rewritten module descriptions, full option lists with safety badges for Optimization, WooCommerce and PowerTools, new 1280x720 screenshots on WordPress 7.1, WTFPL footer.
 - 2026-11-19: Built the one-page plugin website in `docs/` (sticky header, hero with the install form, philosophy, the eight modules with screenshots, testimonials) and published it on GitHub Pages at machete.nilovelez.com. Copied the WordPress.org `assets/` folder into git and added `BACKLOG.md`.

@@ -125,13 +125,12 @@ function machete_content_clone_new_slug( $post ) {
 		$slug  = $post->post_name . '-' . $number;
 		$taken = get_posts(
 			array(
-				'name'             => $slug,
-				'post_type'        => $post->post_type,
-				'post_status'      => array_keys( get_post_stati() ),
-				'posts_per_page'   => 1,
-				'fields'           => 'ids',
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
+				'name'           => $slug,
+				'post_type'      => $post->post_type,
+				'post_status'    => array_keys( get_post_stati() ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
 			)
 		);
 		++$number;
