@@ -207,12 +207,6 @@ MACHETE.utils = {
 		}
 		return ( /^(g-[a-z0-9]{4,11})$/i ).test( str.toString() );
 	},
-	isAnalytics: function ( str ) {
-		if ( ! str ) {
-			return false;
-		}
-		return ( /^(ua-\d{4,11}-\d{1,4})$/i ).test( str.toString() );
-	},
 	isGTM: function ( str ) {
 		if ( ! str ) {
 			return false;
@@ -236,13 +230,6 @@ MACHETE.utils = {
 			var tracking_ga4 = field_value( 'tracking_ga4' );
 			if ( tracking_ga4 && ! MACHETE.utils.isGA4( tracking_ga4 ) ) {
 				window.alert( '<?php echo esc_js( __( 'That doesn\'t look like a valid Google Analytics 4 Property ID', 'machete' ) ); ?>' );
-				e.preventDefault();
-				return;
-			}
-
-			var tracking_id = field_value( 'tracking_id' );
-			if ( tracking_id && ! MACHETE.utils.isAnalytics( tracking_id ) ) {
-				window.alert( '<?php echo esc_js( __( 'That doesn\'t look like a valid Universal Analytics Property ID', 'machete' ) ); ?>' );
 				e.preventDefault();
 				return;
 			}
