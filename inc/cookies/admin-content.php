@@ -126,9 +126,9 @@ foreach ( $this->themes as $machete_theme_slug => $machete_params ) {
 ?>
 
 <script>
-(function($){
+( function () {
 
-	var cookie_bar_themes = [];
+	var cookie_bar_themes = {};
 
 <?php foreach ( $this->themes as $machete_theme_slug => $machete_params ) { ?>
 	cookie_bar_themes['<?php echo esc_js( $machete_theme_slug ); ?>'] = '<?php echo esc_js( 'machete_theme_' . $machete_theme_slug ); ?>';
@@ -137,6 +137,13 @@ foreach ( $this->themes as $machete_theme_slug => $machete_params ) {
 	var cookie_bar_theme     = '<?php echo esc_js( $this->settings['bar_theme'] ); ?>';
 	var accent_color         = '<?php echo esc_js( $this->settings['accent_color'] ); ?>';
 	var accent_color_default = '<?php echo esc_js( $this->default_settings['accent_color'] ); ?>';
+
+	// Default texts, JSON encoded so that quotes in a translation can't break the script.
+	var default_texts = {
+		warning_text: <?php echo wp_json_encode( $this->default_settings['warning_text'] ); ?>,
+		accept_text: <?php echo wp_json_encode( $this->default_settings['accept_text'] ); ?>,
+		partial_accept_text: <?php echo wp_json_encode( $this->default_settings['partial_accept_text'] ); ?>
+	};
 
 	<?php
 	$machete_cookie_replaces = array(
@@ -149,40 +156,52 @@ foreach ( $this->themes as $machete_theme_slug => $machete_params ) {
 	echo $this->get_cookies_bar_js( $machete_cookie_replaces, '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	?>
 
+	var form                = document.getElementById( 'mache-cookies-options' );
+	var warning_text        = document.getElementById( 'warning_text' );
+	var accept_text         = document.getElementById( 'accept_text' );
+	var partial_accept_text = document.getElementById( 'partial_accept_text' );
+	var accent_color_field  = document.getElementById( 'accent_color' );
+	var accent_color_button = document.getElementById( 'accent_color_restore_btn' );
 
-	$(".bar-theme-radio").change( function(){
-		render_bar_preview($(this).val());
-	});
+	var set_html = function ( id, html ) {
+		var element = document.getElementById( id );
+		if ( element ) {
+			element.innerHTML = html;
+		}
+	};
 
-	var render_bar_preview = function( theme ) {
-		if ( ! theme ) return;
+	var update_preview_text = function () {
+		set_html( 'machete_cookie_warning_text', warning_text.value );
+		set_html( 'machete_accept_cookie_btn_partial', partial_accept_text.value );
+		set_html( 'machete_accept_cookie_btn', accept_text.value );
+		container.style.setProperty( '--machete-cookie-color', accent_color_field.value );
+		accent_color_button.style.display = ( accent_color_field.value !== accent_color_default ) ? '' : 'none';
+	};
+
+	var render_bar_preview = function ( theme ) {
+		if ( ! theme ) {
+			return;
+		}
 
 		for ( var key in cookie_bar_themes ) {
-			if ( key == theme ) {
-				document.getElementById( cookie_bar_themes[key] ).removeAttribute('disabled');
+			if ( key === theme ) {
+				document.getElementById( cookie_bar_themes[ key ] ).removeAttribute( 'disabled' );
 			} else {
-				document.getElementById( cookie_bar_themes[key] ).setAttribute('disabled', 'disabled');
+				document.getElementById( cookie_bar_themes[ key ] ).setAttribute( 'disabled', 'disabled' );
 			}
 		}
 		update_preview_text();
-	}
+	};
 
-	var update_preview_text = function(){
-		$( '#machete_cookie_warning_text' ).html( $( '#warning_text' ).val() );
-		$( '#machete_accept_cookie_btn_partial' ).html( $( '#partial_accept_text' ).val() );
-		$( '#machete_accept_cookie_btn' ).html( $( '#accept_text' ).val() );
-		$( '#machete_cookie_container' ).css('--machete-cookie-color', $( "#accent_color" ).val() );
-		if ( $( "#accent_color" ).val() !== accent_color_default ) {
-			$( "#accent_color_restore_btn" ).show();
-		} else {
-			$( "#accent_color_restore_btn" ).hide();
-		}
-	}
+	document.querySelectorAll( '.bar-theme-radio' ).forEach( function ( radio ) {
+		radio.addEventListener( 'change', function () {
+			render_bar_preview( radio.value );
+		} );
+	} );
 
-	$( "#warning_text" ).on( 'input', function() { update_preview_text(); });
-	$( "#accept_text" ).on( 'input', function() { update_preview_text(); });
-	$( "#partial_accept_text" ).on( 'input', function() { update_preview_text(); });
-	$( "#accent_color" ).on( 'input', function() { update_preview_text(); });
+	[ warning_text, accept_text, partial_accept_text, accent_color_field ].forEach( function ( field ) {
+		field.addEventListener( 'input', update_preview_text );
+	} );
 
 	var container       = document.createElement( 'div' );
 	container.id        = 'machete_cookie_container';
@@ -200,74 +219,41 @@ foreach ( $this->themes as $machete_theme_slug => $machete_params ) {
 		zIndex: 99999,
 		bottom: 0,
 		width: '100%',
-	});
-	container.style.setProperty('--machete-cookie-color', accent_color);
+	} );
+	container.style.setProperty( '--machete-cookie-color', accent_color );
 
-	var body = document.getElementsByTagName('body')[0];
-	body.appendChild(container);
+	document.body.appendChild( container );
 	update_preview_text();
 
-	$('#mache-cookies-options').submit(function( e ) {
-
-		if ( $( '#warning_text' ).val() == '' ) {
-			window.alert('<?php echo esc_js( __( 'Cookie warning text can\'t be blank', 'machete' ) ); ?>');
+	form.addEventListener( 'submit', function ( e ) {
+		if ( '' === warning_text.value ) {
+			window.alert( '<?php echo esc_js( __( 'Cookie warning text can\'t be blank', 'machete' ) ); ?>' );
 			e.preventDefault();
 			return;
 		}
-		if ( $( '#accept_text' ).val() == '' ) {
-			window.alert('<?php echo esc_js( __( 'Accept button text can\'t be blank', 'machete' ) ); ?>');
+		if ( '' === accept_text.value ) {
+			window.alert( '<?php echo esc_js( __( 'Accept button text can\'t be blank', 'machete' ) ); ?>' );
 			e.preventDefault();
 			return;
 		}
-		if ( $( '#partial_accept_text' ).val() == '' ) {
-			window.alert('<?php echo esc_js( __( 'Accept required cookies button text can\'t be blank', 'machete' ) ); ?>');
+		if ( '' === partial_accept_text.value ) {
+			window.alert( '<?php echo esc_js( __( 'Accept required cookies button text can\'t be blank', 'machete' ) ); ?>' );
 			e.preventDefault();
 			return;
 		}
-	});
-	$( '#restore_cookie_text_btn' ).click( function() {
-		$( '#warning_text' ).val( '<?php echo $this->default_settings['warning_text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>' );
-
-		$( '#accept_text' ).val( '<?php echo $this->default_settings['accept_text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>' );
-
-		$( '#partial_accept_text' ).val( '<?php echo $this->default_settings['partial_accept_text']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>' );
-
-		update_preview_text();
-	});
-
-	$( '#accent_color_restore_btn' ).click( function( e ) {
-		e.preventDefault();
-		$( "#accent_color" ).val( accent_color_default );
-		update_preview_text();
-	});
-
-	$( 'button.handlediv' ).click( function( e ) {
-		$( this ).parent().find( '.hndle' ).click();
-	});
-
-	$( '.machete-helpbox .hndle' ).click( function( e ) {
-		var container  = $( this ).parent();
-
-		if ( container.attr('data-collapsed') == 'false' ){
-			close_helpbox( container );
-		} else {
-			open_helpbox( container );
-		}
-	});
-
-	var close_helpbox  = function(elem){
-		elem.attr( 'data-collapsed', 'true' );
-		elem.find( 'div.inside' ).hide();
-		elem.find( '.toggle-indicator span' ).attr( 'class', 'dashicons dashicons-arrow-down' );
-	}
-	var open_helpbox  = function(elem){
-		elem.attr( 'data-collapsed', 'false' );
-		elem.find( 'div.inside' ).show();
-		elem.find( '.toggle-indicator span' ).attr( 'class', 'dashicons dashicons-arrow-up' );
-	}
-
-	$( '.machete-helpbox' ).each( function (index) {
-		close_helpbox( $( this ) );
 	} );
-})(jQuery);
+
+	document.getElementById( 'restore_cookie_text_btn' ).addEventListener( 'click', function () {
+		warning_text.value        = default_texts.warning_text;
+		accept_text.value         = default_texts.accept_text;
+		partial_accept_text.value = default_texts.partial_accept_text;
+		update_preview_text();
+	} );
+
+	accent_color_button.addEventListener( 'click', function ( e ) {
+		e.preventDefault();
+		accent_color_field.value = accent_color_default;
+		update_preview_text();
+	} );
+}() );
 </script>

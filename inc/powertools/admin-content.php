@@ -201,22 +201,3 @@ $machete_expired_cron_count       = $this->count_expired_cron_events();
 </form>
 
 </div>
-
-
-<script>
-
-
-( function( $ ) {
-	$('#machete-powertools-options .machete-powertools-table :checkbox').change(function() {
-		var checkBoxes = $("#machete-powertools-options .machete-powertools-table input[name=optionEnabled\\[\\]]");
-
-		if ( this.id === 'machete_powertools_checkall_fld' ) {
-			checkBoxes.prop( 'checked', this.checked );
-		} else {
-			var checkBoxes_checked = $("#machete-powertools-options .machete-powertools-table input[name=optionEnabled\\[\\]]:checked");
-			$('#machete_powertools_checkall_fld').prop( 'checked', checkBoxes_checked.length === checkBoxes.length );
-		}
-	});
-})( jQuery );
-
-</script>

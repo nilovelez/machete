@@ -44,7 +44,7 @@ if ( false !== $machete_editor_settings ) {
 	wp_enqueue_script(
 		'machete_codemirror_tabs',
 		plugins_url( 'js/codemirror_tabs.js', __FILE__ ),
-		array(),
+		array( 'code-editor' ),
 		MACHETE_VERSION,
 		true
 	);
@@ -198,58 +198,62 @@ if ( false !== $machete_editor_settings ) {
 
 <script>
 
-MACHETE = window.MACHETE || {};
+window.MACHETE = window.MACHETE || {};
 
-MACHETE.utils = (function($){
-
-	return {
-		isGA4: function(str){
-			if (!str) return false;
-			return (/^(g-[a-z0-9]{4,11})$/i).test(str.toString());			
-		},
-		isAnalytics: function(str){
-			if (!str) return false;
-			return (/^(ua-\d{4,11}-\d{1,4})$/i).test(str.toString());			
-		},
-		isGTM: function(str){
-			if (!str) return false;
-			return (/^(gtm-[a-z0-9]{4,11})$/i).test(str.toString());			
+MACHETE.utils = {
+	isGA4: function ( str ) {
+		if ( ! str ) {
+			return false;
 		}
+		return ( /^(g-[a-z0-9]{4,11})$/i ).test( str.toString() );
+	},
+	isAnalytics: function ( str ) {
+		if ( ! str ) {
+			return false;
+		}
+		return ( /^(ua-\d{4,11}-\d{1,4})$/i ).test( str.toString() );
+	},
+	isGTM: function ( str ) {
+		if ( ! str ) {
+			return false;
+		}
+		return ( /^(gtm-[a-z0-9]{4,11})$/i ).test( str.toString() );
 	}
+};
 
-})(jQuery);
+( function () {
+	var form = document.getElementById( 'mache-utils-options' );
 
-(function($){
-	$('#mache-utils-options').submit(function( e ) {
-		var tracking_format = $('input[name=tracking_format]:checked', '#mache-utils-options').val();
+	var field_value = function ( id ) {
+		var field = document.getElementById( id );
+		return field ? field.value : '';
+	};
 
-		console.log(tracking_format);
+	form.addEventListener( 'submit', function ( e ) {
+		var tracking_format = form.querySelector( 'input[name=tracking_format]:checked' );
 
-		if (tracking_format != 'none') {
-			var tracking_ga4 = $('#tracking_ga4').val();
-			if ( (!! tracking_ga4) && (!MACHETE.utils.isGA4(tracking_ga4)) ) {
-				window.alert('<?php echo esc_js( __( 'That doesn\'t look like a valid Google Analytics 4 Property ID', 'machete' ) ); ?>');
+		if ( tracking_format && 'none' !== tracking_format.value ) {
+			var tracking_ga4 = field_value( 'tracking_ga4' );
+			if ( tracking_ga4 && ! MACHETE.utils.isGA4( tracking_ga4 ) ) {
+				window.alert( '<?php echo esc_js( __( 'That doesn\'t look like a valid Google Analytics 4 Property ID', 'machete' ) ); ?>' );
 				e.preventDefault();
 				return;
 			}
 
-			var tracking_id = $('#tracking_id').val();
-			if ( (!! tracking_id) && (!MACHETE.utils.isAnalytics(tracking_id)) ) {
-				window.alert('<?php echo esc_js( __( 'That doesn\'t look like a valid Universal Analytics Property ID', 'machete' ) ); ?>');
+			var tracking_id = field_value( 'tracking_id' );
+			if ( tracking_id && ! MACHETE.utils.isAnalytics( tracking_id ) ) {
+				window.alert( '<?php echo esc_js( __( 'That doesn\'t look like a valid Universal Analytics Property ID', 'machete' ) ); ?>' );
 				e.preventDefault();
 				return;
 			}
 
-			var tracking_gtm = $('#tracking_gtm').val();
-			if ( (!! tracking_gtm) && (!MACHETE.utils.isGTM(tracking_gtm)) ) {
-				window.alert('<?php echo esc_js( __( 'That doesn\'t look like a valid Google Tag Manager container ID', 'machete' ) ); ?>');
+			var tracking_gtm = field_value( 'tracking_gtm' );
+			if ( tracking_gtm && ! MACHETE.utils.isGTM( tracking_gtm ) ) {
+				window.alert( '<?php echo esc_js( __( 'That doesn\'t look like a valid Google Tag Manager container ID', 'machete' ) ); ?>' );
 				e.preventDefault();
 				return;
 			}
-
 		}
-
-	});
-})(jQuery);
-
+	} );
+}() );
 </script>

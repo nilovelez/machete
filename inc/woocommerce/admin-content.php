@@ -65,29 +65,3 @@ $machete_allowed_description_tags = array(
 
 	</div>
 </div>
-
-<script>
-(function($){
-	$('#machete-woo-options .machete-woo-table :checkbox').change(function() {
-		// this will contain a reference to the checkbox
-		console.log(this.id);
-		var checkBoxes = $("#machete-woo-options .machete-woo-table input[name=optionEnabled\\[\\]]");
-
-		if (this.id == 'machete_woo_checkall_fld'){
-			if (this.checked) {
-				checkBoxes.prop("checked", true);
-			} else {
-				checkBoxes.prop("checked", false);
-				// the checkbox is now no longer checked
-			}
-		}else{
-			var checkBoxes_checked = $("#machete-woo-options .machete-woo-table input[name=optionEnabled\\[\\]]:checked");
-			if(checkBoxes_checked.length == checkBoxes.length){
-				$('#machete_woo_checkall_fld').prop("checked", true);
-			}else{
-				$('#machete_woo_checkall_fld').prop("checked", false);
-			}
-		}
-	});
-})(jQuery);
-</script>
