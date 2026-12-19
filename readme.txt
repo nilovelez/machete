@@ -4,8 +4,8 @@ Donate link: https://ko-fi.com/nilovelez
 Tags: optimization, cookies, analytics, maintenance, clone
 Requires PHP: 8.2
 Requires at least: 5.9
-Tested up to: 7.1
-Stable tag: 5.4
+Tested up to: 7.2
+Stable tag: 5.4.1
 License: WTFPL
 License URI: http://www.wtfpl.net/txt/copying/
 
@@ -76,6 +76,13 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 7. Options WooCommerce should have
 
 == Changelog ==
+
+= 5.4.1 =
+* Checked for compatibility with WordPress 7.2
+* Fix: Cloned posts get a numbered slug (post-1, post-2…), so the draft copy no longer hides the original
+* Fix: "Defer all scripts" now only applies to the frontend, not to the admin or the login page
+* Fix: The cookie bar settings page no longer breaks when a translated default text has an apostrophe
+* Improvement: The Machete admin pages no longer use jQuery
 
 = 5.4 =
 * New: WordPress Optimization option to disable the WordPress core AI support features
