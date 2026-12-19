@@ -39,7 +39,7 @@ function machete_content_clone() {
 		'post_author'    => get_current_user_id(),
 		'post_content'   => $post->post_content,
 		'post_excerpt'   => $post->post_excerpt,
-		'post_name'      => $post->post_name,
+		'post_name'      => machete_content_clone_new_slug( $post ),
 		'post_parent'    => $post->post_parent,
 		'post_password'  => $post->post_password,
 		'post_status'    => 'draft',
@@ -104,6 +104,40 @@ function machete_content_clone_new_title( $title ) {
 		$title .= ' ' . $copy_text;
 	}
 	return $title;
+}
+
+/**
+ * Builds the slug for the clone: the original slug plus the first free number ("post-1", "post-2"...).
+ *
+ * WordPress does not make the slugs of drafts unique, so a draft clone with the same slug
+ * as the original would hide the published post (it returns a 404 to visitors).
+ *
+ * @param WP_Post $post post being cloned.
+ * @return string slug for the clone, empty if the original has none.
+ */
+function machete_content_clone_new_slug( $post ) {
+	if ( '' === $post->post_name ) {
+		return '';
+	}
+
+	$number = 1;
+	do {
+		$slug  = $post->post_name . '-' . $number;
+		$taken = get_posts(
+			array(
+				'name'             => $slug,
+				'post_type'        => $post->post_type,
+				'post_status'      => array_keys( get_post_stati() ),
+				'posts_per_page'   => 1,
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+			)
+		);
+		++$number;
+	} while ( ! empty( $taken ) );
+
+	return $slug;
 }
 
 /**
