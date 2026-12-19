@@ -104,7 +104,7 @@ if ( in_array( 'move_scripts_footer', $this->settings, true ) ) {
 }
 
 // Defer all JS.
-if ( in_array( 'defer_all_scripts', $this->settings, true ) ) {
+if ( in_array( 'defer_all_scripts', $this->settings, true ) && ! is_admin() ) {
 	add_filter(
 		'script_loader_tag',
 		function ( $tag ) {
