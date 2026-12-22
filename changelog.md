@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.1
+* Checked for compatibility with WordPress 7.2
+* Fix: Cloned posts get a numbered slug (post-1, post-2…), so the draft copy no longer hides the original
+* Fix: "Defer all scripts" now only applies to the frontend, not to the admin or the login page
+* Fix: The cookie bar settings page no longer breaks when a translated default text has an apostrophe
+* Improvement: The Machete admin pages no longer use jQuery
+
 ## 5.4
 * New: WordPress Optimization option to disable the WordPress core AI support features
 * New: Feature Cleanup option to disable the /random/ content redirect added in WordPress 7.2
