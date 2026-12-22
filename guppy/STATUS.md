@@ -11,6 +11,8 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-22: Checked Machete against the WordPress 7.2 change to SVG icons in the admin bar and menu (make.wordpress.org/core, 2026-11-05). On 7.2 the base64 SVG menu icon, the Clone node icon and the maintenance status dot render as before; no change needed. Also committed the 5.4.1 entry of `changelog.md`, which had been left out of the release commit by a case mismatch in `git add`.
+
 - 2026-12-20: Released 5.4.1 to WordPress.org (SVN r3880242) and tagged `v5.4.1` in git. The local `svn ci` hung on "Committing transaction..." but the commit had gone through; `svn update` brought the working copy up to date.
 
 - 2026-12-19: Tested on WordPress 7.2 (no regressions). Cloned posts get numbered slugs, so the draft copy no longer hides the original. "Defer all scripts" limited to the frontend. Rewrote every Machete admin script in plain JavaScript; WordPress core handles the check-all boxes, and the cookie default texts are JSON encoded (fixes translations with apostrophes). Prepared 5.4.1 and merged it into master. Still open: a core ticket to drop jQuery and underscore from `wp.codeEditor`.
