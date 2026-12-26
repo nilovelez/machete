@@ -14,16 +14,17 @@ Also decided with Nilo on 2026-12-26:
 
 - WhatsApp gets the label "Send this", a new string (approved): sending fits WhatsApp better than sharing.
 - Share the title as well as the URL on the networks that accept it, as the block does.
-- The share popup (`share.js` opens each network in a 500×500 window; the block opens a new tab) has to be tested first: how each network shows what is shared in a popup and in a tab. Depending on the result, Machete loses the popup or the block gets it.
+- Share popup, decided after Nilo tried every network logged in: open X and Pinterest in a popup, and Facebook, LinkedIn and WhatsApp in a new tab. Facebook and LinkedIn open their whole site with a share modal even in a popup; Pinterest resizes the popup itself but still works better in one. Machete's links have no `target` today, so the ones that open in a tab need `target="_blank"` and `rel="noopener"`, also without JavaScript.
 - Accessible name: keep the `title` of the links and repeat the same text as `aria-label`. No new strings.
 - Measure the real minimum WordPress version of Machete, going down versions until something fails. The block needs WordPress 6.6, so the card has to explain it on the versions between Machete's minimum and 6.6.
 - The card links to the block in the "Add Plugins" screen, where the user installs and activates it. No install or activate buttons of its own.
 - The duplicate buttons notice is fixed text, shown whenever the block is active. Machete does not look for the block in templates or posts.
 
-1. Fix three bugs, reproduced on 5.4.1 with WordPress 7.2:
+1. Fix these bugs, reproduced on 5.4.1 with WordPress 7.2:
    - "Sharing buttons status: Disabled" only turns off the shortcode. The automatic buttons still show: the `the_content` filter and the styles don't check `status`. Careful: `disabled` is the default value, so there are sites that show the buttons without having ever saved the settings. Proposal: make `enabled` the default and respect `disabled` only when it is saved. Sites that saved it and still see the buttons will lose them: say it in the changelog.
    - In a post with a loop that prints the content of other posts, every one of them gets its own buttons, with the same `id`. `is_main_query()` is not enough: compare the post with the queried object.
    - The shortcode prints the buttons without styles in post types that are not active in the settings (pages, by default).
+   - In the Maintenance module, not in Social: with maintenance or coming soon active, `class-machete-maintenance-page.php` logs `preg_match(): Passing null to parameter #2` when `filter_input( INPUT_SERVER, 'REQUEST_URI' )` returns null (it does on Playground), and then the exceptions for `wp-login.php`, `wp-admin` and the lost password page don't work. Read `$_SERVER['REQUEST_URI']`, sanitized, in both places.
    - Not a bug here: the LinkedIn link that failed without JavaScript in the block. Machete's links are right without JavaScript.
 2. Make the buttons look the same as the block's: official colors (Facebook `#0866ff`, LinkedIn `#0a66c2`, Pinterest `#e60023`; X and WhatsApp are already right), shape, spacing, hover, system font at 16px, and the block's inline SVG icons instead of the embedded icon font. Protect the text from the theme too: today weight, style and case are only set on the icon. Copy the keyboard focus as well (two rings, technique C40 of the W3C), and test it on Twenty Twenty-One, which changes the background of focused links. Keep the CSS classes, which people may use in their own styles, and the floating bar on mobile.
 3. Always show WhatsApp, not only in the mobile bar, with the label "Send this", as in the block.
