@@ -258,6 +258,11 @@
 }
 
 
+.machete-module-list .machete-module .machete-module-note {
+	margin: 8px 0 0;
+	color: #8a4b00;
+}
+
 .machete-module-list .machete-module .machete-module-active-indicator {
 	background: #ff9900;
 	padding: 4px 10px;

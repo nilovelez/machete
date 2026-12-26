@@ -1,72 +1,86 @@
-@font-face {
-	font-family: 'Machete-Social';
-	src: url("data:application/x-font-ttf;charset=utf-8;base64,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") format('truetype');
-	font-weight: normal;
-	font-style: normal;
-}
+/*
+ * Sharing buttons. The look is the one of the Machete Social Share Block plugin,
+ * with every text property that a theme could change.
+ */
 .mct-social-share .mct-share-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
 	margin: 0;
 	padding: 0;
-	display: block;
-	font-size: 0;
+	list-style: none;
+	font-size: 16px;
 }
-.mct-social-share li {
-	margin: 0 4px 4px 0;
-	border-width: 0;
+.mct-social-share .mct-share-buttons li {
+	margin: 0;
 	padding: 0;
-	display: inline-block;
-	border-radius: 4px;
+	border: 0;
+	border-radius: 6px;
+	list-style: none;
+	transition: opacity 0.2s ease, transform 0.15s ease;
 }
-
-.mct-social-share a,
-.mct-social-share a:hover,
-.mct-social-share a:active {
-	display: block;
-	color: #fff;
-	text-decoration: none !important;
-	box-shadow: none;
-	text-shadow: none;
-	border-width: 0;
-	line-height: 24px;
+.mct-social-share .mct-share-buttons li:hover {
+	opacity: 0.85;
+	transform: translateY(-1px);
+}
+/*
+ * Long selectors, because some themes change the background and the outline of
+ * focused links with very specific ones (Twenty Twenty-One).
+ */
+.mct-social-share .mct-share-buttons li[class] a[data-network],
+.mct-social-share .mct-share-buttons li[class] a[data-network]:visited,
+.mct-social-share .mct-share-buttons li[class] a[data-network]:hover,
+.mct-social-share .mct-share-buttons li[class] a[data-network]:focus,
+.mct-social-share .mct-share-buttons li[class] a[data-network]:active {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 	padding: 8px 12px;
-	font-size: 16px;
-	border-radius: 4px;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	border: 0;
+	border-radius: 6px;
 	background: transparent;
-	transition: background 0.5s;
-}
-.mct-social-share a:hover {
-	background-color: rgba(0, 0, 0, 0.2);
-}
-.mct-social-share a:before {
-	vertical-align: bottom;
-
+	box-shadow: none;
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 	font-size: 16px;
-	line-height: 24px;
-	padding-right: 8px;
-
-	/* use !important to prevent issues with browser extensions that change fonts */
-	font-family: 'Machete-Social' !important;
-	speak: none;
 	font-style: normal;
-	font-weight: normal;
 	font-variant: normal;
+	font-weight: 500;
+	letter-spacing: normal;
+	line-height: 24px;
+	text-decoration: none !important;
+	text-shadow: none;
 	text-transform: none;
-
-	/* Better Font Rendering */
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
+	word-spacing: normal;
 }
-.mct-ico-facebook { background: #3B579D; }
-.mct-ico-facebook a:before { content: "\ea90"; }
-.mct-ico-whatsapp { background: #25D366; }
-.mct-ico-whatsapp a:before { content: "\ea93"; }
+/* Light and dark rings, visible on any background (W3C technique C40). */
+.mct-social-share .mct-share-buttons li[class] a[data-network]:focus-visible {
+	position: relative;
+	z-index: 1;
+	outline: 2px solid #f9f9f9;
+	outline-offset: 0;
+	box-shadow: 0 0 0 4px #193146;
+}
+.mct-social-share .mct-icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+}
+.mct-social-share .mct-icon svg {
+	width: 100%;
+	height: 100%;
+	fill: currentcolor;
+}
+.mct-social-share .mct-label {
+	white-space: nowrap;
+}
+.mct-ico-facebook { background: #0866ff; }
 .mct-ico-twitter { background: #000; }
-.mct-ico-twitter a:before { content: "\e900"; }
-.mct-ico-linkedin { background: #0075B2; }
-.mct-ico-linkedin a:before { content: "\eaca"; }
-.mct-ico-pinterest { background: #DE220A; }
-.mct-ico-pinterest a:before { content: "\ead1"; font-size: 20px;  }
+.mct-ico-linkedin { background: #0a66c2; }
+.mct-ico-whatsapp { background: #25d366; }
+.mct-ico-pinterest { background: #e60023; }
 
 #mct-bottom-share.machete-hide-desktop {
 	display: none;
@@ -89,27 +103,38 @@
 		display: none;
 	}
 	#mct-bottom-share .mct-share-buttons {
-		display: flex;
+		flex-wrap: nowrap;
+		gap: 0;
 		width: 100%;
 	}
-	#mct-bottom-share li {
-		flex-grow: 1;
+	#mct-bottom-share .mct-share-buttons li {
+		flex: 1;
 		border-radius: 0;
-		margin: 0;
 	}
-	#mct-bottom-share a,
-	#mct-bottom-share a:hover {
-		font-size: 1px;
-		border-radius: 0;
-		overflow: hidden;
+	#mct-bottom-share .mct-share-buttons li:hover {
+		transform: none;
+	}
+	#mct-bottom-share .mct-share-buttons li a {
+		display: flex;
+		justify-content: center;
 		height: 48px;
 		padding: 0;
+		border-radius: 0;
 	}
-	#mct-bottom-share a:before {
-		display: block;
-		line-height: 48px;
-		font-size: 32px;
-		padding-right: 0;
-		text-align: center;
+	#mct-bottom-share .mct-share-buttons li a:focus-visible {
+		outline-offset: -4px;
+		box-shadow: inset 0 0 0 4px #193146;
+	}
+	#mct-bottom-share .mct-icon {
+		width: 24px;
+		height: 24px;
+	}
+	/* Kept for screen readers. */
+	#mct-bottom-share .mct-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 }
