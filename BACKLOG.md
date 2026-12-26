@@ -15,7 +15,7 @@ Also decided with Nilo on 2026-12-26:
 - WhatsApp gets the label "Send this", a new string (approved): sending fits WhatsApp better than sharing.
 - Share the title as well as the URL on the networks that accept it, as the block does.
 - No share popup, decided with Nilo: every network opens in a new tab, as the block already does, so neither plugin needs JavaScript for it. Remove `share.js` from Machete and give the links `target="_blank"` and `rel="nofollow noopener noreferrer"`.
-- Pending: review the share URLs of every network. They now behave differently (Facebook and LinkedIn open their whole site with a share modal), so find out whether each one recommends another way to send a link to share that doesn't count on a popup.
+- Share URLs reviewed on 2026-12-26: keep the current ones, nothing to change for now. No network has a newer plain link that avoids its full site: Facebook's documented `dialog/share` fails without an app ID, `share-offsite` (LinkedIn) redirects to `shareArticle`, `wa.me` redirects to `api.whatsapp.com`, X's documented `intent/tweet` behaves like `intent/post`, and Pinterest only documents its link together with its script. Not checked: what each one shows when logged in.
 - Accessible name: keep the `title` of the links and repeat the same text as `aria-label`. No new strings.
 - Measure the real minimum WordPress version of Machete, going down versions until something fails. The block needs WordPress 6.6, so the card has to explain it on the versions between Machete's minimum and 6.6.
 - The card links to the block in the "Add Plugins" screen, where the user installs and activates it. No install or activate buttons of its own.
@@ -27,7 +27,7 @@ Decided with Nilo on the mockup:
 - Performance note in the format of the Cookies module: the size, with the gzipped size in an `<abbr title>`. Measure both on the plugin.
 - The card is grey while the block is not active.
 - The notice that recommends the block is only shown to who can follow it: WordPress 6.6 or later and permission to install or activate plugins.
-- Pending: find out which is the first WordPress version with official support for PHP 8.2, the minimum PHP of Machete.
+- Decided: raise the minimum WordPress version from 5.9 to 6.1, the first one compatible with PHP 8.2 according to [the official table](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/). Say it in the changelog.
 
 1. Fix these bugs, reproduced on 5.4.1 with WordPress 7.2:
    - "Sharing buttons status: Disabled" only turns off the shortcode. The automatic buttons still show: the `the_content` filter and the styles don't check `status`. Careful: `disabled` is the default value, so there are sites that show the buttons without having ever saved the settings. Proposal: make `enabled` the default and respect `disabled` only when it is saved. Sites that saved it and still see the buttons will lose them: say it in the changelog.

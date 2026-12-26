@@ -3,7 +3,7 @@ Contributors: nilovelez
 Donate link: https://ko-fi.com/nilovelez
 Tags: optimization, cookies, analytics, maintenance, clone
 Requires PHP: 8.2
-Requires at least: 5.9
+Requires at least: 6.1
 Tested up to: 7.2
 Stable tag: 5.4.1
 License: WTFPL

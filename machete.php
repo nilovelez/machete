@@ -4,7 +4,7 @@
  * Plugin URI: https://machete.nilovelez.com
  * Description: Machete is a lean and simple suite of tools that makes WordPress development easier: cookie bar, tracking codes, custom code editor, header cleanup, post and page cloner
  * Version: 5.4.1
- * Requires at least: 5.9
+ * Requires at least: 6.1
  * Requires PHP: 8.2
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
