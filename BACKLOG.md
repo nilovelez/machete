@@ -21,6 +21,14 @@ Also decided with Nilo on 2026-12-26:
 - The card links to the block in the "Add Plugins" screen, where the user installs and activates it. No install or activate buttons of its own.
 - The duplicate buttons notice is fixed text, shown whenever the block is active. Machete does not look for the block in templates or posts.
 
+Decided with Nilo on the mockup:
+
+- Buttons keep Machete's 40 px height (padding 8px 12px), not the block's 32 px. The block will move to 40 px: noted in its backlog. On mobile the bar stays 48 px high, with 24 px icons.
+- Performance note in the format of the Cookies module: the size, with the gzipped size in an `<abbr title>`. Measure both on the plugin.
+- The card is grey while the block is not active.
+- The notice that recommends the block is only shown to who can follow it: WordPress 6.6 or later and permission to install or activate plugins.
+- Pending: find out which is the first WordPress version with official support for PHP 8.2, the minimum PHP of Machete.
+
 1. Fix these bugs, reproduced on 5.4.1 with WordPress 7.2:
    - "Sharing buttons status: Disabled" only turns off the shortcode. The automatic buttons still show: the `the_content` filter and the styles don't check `status`. Careful: `disabled` is the default value, so there are sites that show the buttons without having ever saved the settings. Proposal: make `enabled` the default and respect `disabled` only when it is saved. Sites that saved it and still see the buttons will lose them: say it in the changelog.
    - In a post with a loop that prints the content of other posts, every one of them gets its own buttons, with the same `id`. `is_main_query()` is not enough: compare the post with the queried object.
