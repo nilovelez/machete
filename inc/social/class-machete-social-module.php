@@ -29,7 +29,7 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 			)
 		);
 		$this->default_settings = array(
-			'status'       => 'disabled',
+			'status'       => 'enabled',
 			'networks'     => array(
 				'facebook',
 				'twitter',
@@ -47,7 +47,7 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 		);
 		$this->networks         = array(
 			'twitter'   => array(
-				'url' => 'https://x.com/intent/post?url=%s',
+				'url' => 'https://x.com/intent/post?url=%1$s&text=%2$s',
 			),
 			'facebook'  => array(
 				'url' => 'https://facebook.com/sharer/sharer.php?u=%s',
@@ -56,10 +56,10 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 				'url' => 'https://www.linkedin.com/shareArticle?mini=true&url=%s',
 			),
 			'whatsapp'  => array(
-				'url' => 'https://api.whatsapp.com/send?text=%s',
+				'url' => 'https://api.whatsapp.com/send?text=%2$s%%20%1$s',
 			),
 			'pinterest' => array(
-				'url' => 'https://www.pinterest.com/pin/create/button/?url=%s',
+				'url' => 'https://www.pinterest.com/pin/create/button/?url=%1$s&description=%2$s',
 			),
 
 		);
@@ -86,6 +86,11 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 			unset( $this->settings['positions'], $below_pos );
 			$this->settings['positions'][] = 'after';
 			$this->settings['positions'][] = 'footer';
+		}
+
+		// Settings saved without a status show the buttons, like a site that never saved them.
+		if ( ! isset( $this->settings['status'] ) ) {
+			$this->settings['status'] = 'enabled';
 		}
 
 		// fix for Machete 5.1
@@ -125,19 +130,23 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 		$this->load_i18n();
 		$this->read_settings();
 
-		if ( 'enabled' === $this->settings['status'] ) {
-			add_shortcode(
-				'mct-social-share',
-				function () {
-					$out  = '<div id="mct-shortcode-share" class="mct-social-share">';
-					$out .= $this->share_buttons();
-					$out .= '</div>';
-					return $out;
-				}
-			);
-		} else {
+		if ( 'disabled' === $this->settings['status'] ) {
 			add_shortcode( 'mct-social-share', '__return_empty_string' );
+			return;
 		}
+
+		add_shortcode(
+			'mct-social-share',
+			function () {
+				// The shortcode can be anywhere, so it asks for its styles itself.
+				wp_enqueue_style( 'machete_social' );
+
+				$out  = '<div id="mct-shortcode-share" class="mct-social-share">';
+				$out .= $this->share_buttons();
+				$out .= '</div>';
+				return $out;
+			}
+		);
 
 		add_action(
 			'wp_enqueue_scripts',
@@ -145,40 +154,28 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 
 				global $post;
 
-				// bail if not on a single.
-				if ( ! is_singular() ) {
-					return;
-				}
-
-				if (
-					(
-						// bail if post type is not active
-						( ! in_array( $post->post_type, $this->settings['post_types'], true ) ) ||
-						(
-							// OR ( no active positions AND no shortcode is present AND force styles is disabled ).
-							( 0 === count( $this->settings['positions'] ) ) &&
-							( ! has_shortcode( $post->post_content, 'mct-social-share' ) ) &&
-							( 'disabled' === $this->settings['force_styles'] )
-						)
-					)
-				) {
-					return;
-				}
-
-				wp_enqueue_style(
+				wp_register_style(
 					'machete_social',
 					plugins_url( 'css/social.min.css', __FILE__ ),
 					array(),
 					MACHETE_VERSION
 				);
 
-				wp_enqueue_script(
-					'machete_social',
-					plugins_url( 'js/share.min.js', __FILE__ ),
-					array(),
-					MACHETE_VERSION,
-					true
-				);
+				// bail if not on a single.
+				if ( ! is_singular() ) {
+					return;
+				}
+
+				// Load the styles in the head when the page is going to show buttons.
+				if (
+					has_shortcode( $post->post_content, 'mct-social-share' ) ||
+					(
+						in_array( $post->post_type, $this->settings['post_types'], true ) &&
+						( count( $this->settings['positions'] ) > 0 || 'enabled' === $this->settings['force_styles'] )
+					)
+				) {
+					wp_enqueue_style( 'machete_social' );
+				}
 			}
 		);
 
@@ -195,6 +192,8 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 				if (
 					! is_singular() ||
 					! is_main_query() ||
+					// only the visited post, not the ones printed by a loop inside it.
+					get_the_ID() !== get_queried_object_id() ||
 					// check if current post type is active.
 					( ! in_array( $post->post_type, $this->settings['post_types'], true ) )
 				) {
@@ -283,17 +282,21 @@ class MACHETE_SOCIAL_MODULE extends MACHETE_MODULE {
 			$canonical = get_permalink( $post_id );
 		}
 
+		// the title as plain text, for the networks that accept it.
+		$title = html_entity_decode( wp_strip_all_tags( get_the_title( $post_id ) ), ENT_QUOTES, 'UTF-8' );
+
 		// loop through the active networks and generate the buttons
 		foreach ( $this->settings['networks'] as $network_slug ) {
 			$network = $this->networks[ $network_slug ];
-			$url     = sprintf( $network['url'], rawurlencode( $canonical ) );
+			$url     = sprintf( $network['url'], rawurlencode( $canonical ), rawurlencode( $title ) );
 			// Translators: Social button title. 1: Action, 2: Network. Example: Share on Facebook
 			$alt = sprintf( __( '%1$s on %2$s', 'machete' ), $network['label'], $network['title'] );
 
 			$rt .= sprintf(
-				'<li class="mct-ico-%s"><a href="%s" title="%s" data-network="%s" rel="nofollow">%s</a></li>',
+				'<li class="mct-ico-%s"><a href="%s" title="%s" aria-label="%s" data-network="%s" target="_blank" rel="nofollow noopener noreferrer">%s</a></li>',
 				esc_attr( $network_slug ),
 				esc_url( $url ),
+				esc_attr( $alt ),
 				esc_attr( $alt ),
 				esc_attr( $network_slug ),
 				esc_html( $network['label'] )

@@ -32,8 +32,8 @@ $this->networks['facebook']['label'] = _x( 'Share this', 'Facebook button label'
 $this->networks['linkedin']['title'] = _x( 'LinkedIn', 'network name', 'machete' );
 $this->networks['linkedin']['label'] = _x( 'Share this', 'LinkedIn button label', 'machete' );
 
-$this->networks['whatsapp']['title'] = _x( 'WhatsApp (only on mobile devices)', 'network name', 'machete' );
-$this->networks['whatsapp']['label'] = _x( 'Share this', 'WhatsApp button label', 'machete' );
+$this->networks['whatsapp']['title'] = _x( 'WhatsApp', 'network name', 'machete' );
+$this->networks['whatsapp']['label'] = _x( 'Send this', 'WhatsApp button label', 'machete' );
 
 $this->networks['pinterest']['title'] = _x( 'Pinterest', 'network name', 'machete' );
 $this->networks['pinterest']['label'] = _x( 'Pin this', 'Pinterest button label', 'machete' );
