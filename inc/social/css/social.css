@@ -28,11 +28,11 @@
  * Long selectors, because some themes change the background and the outline of
  * focused links with very specific ones (Twenty Twenty-One).
  */
-.mct-social-share .mct-share-buttons li[class] a[data-network],
-.mct-social-share .mct-share-buttons li[class] a[data-network]:visited,
-.mct-social-share .mct-share-buttons li[class] a[data-network]:hover,
-.mct-social-share .mct-share-buttons li[class] a[data-network]:focus,
-.mct-social-share .mct-share-buttons li[class] a[data-network]:active {
+.mct-social-share .mct-share-buttons li[class] a[href],
+.mct-social-share .mct-share-buttons li[class] a[href]:visited,
+.mct-social-share .mct-share-buttons li[class] a[href]:hover,
+.mct-social-share .mct-share-buttons li[class] a[href]:focus,
+.mct-social-share .mct-share-buttons li[class] a[href]:active {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -55,7 +55,7 @@
 	word-spacing: normal;
 }
 /* Light and dark rings, visible on any background (W3C technique C40). */
-.mct-social-share .mct-share-buttons li[class] a[data-network]:focus-visible {
+.mct-social-share .mct-share-buttons li[class] a[href]:focus-visible {
 	position: relative;
 	z-index: 1;
 	outline: 2px solid #f9f9f9;

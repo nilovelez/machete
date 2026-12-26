@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php $machete->admin_tabs( 'machete-social' ); ?>
 
 
-	<p class="tab-performance"><span><strong><i class="dashicons dashicons-clock"></i> <?php esc_html_e( 'Performance impact:', 'machete' ); ?></strong> <?php echo wp_kses_post( __( 'This tool adds <abbr title="~2.9KB if GZipped">~7.6KB</abbr> and a single database request to each page load.', 'machete' ) ); ?></span></p>
+	<p class="tab-performance"><span><strong><i class="dashicons dashicons-clock"></i> <?php esc_html_e( 'Performance impact:', 'machete' ); ?></strong> <?php echo wp_kses_post( __( 'This tool adds <abbr title="~2.8KB if GZipped">~7.2KB</abbr> and a single database request to each page load.', 'machete' ) ); ?></span></p>
 
 <?php $machete_share_block = $this->share_block_state(); ?>
 <?php if ( $machete_share_block['active'] ) { ?>

@@ -12,7 +12,7 @@ Also decided with Nilo on 2026-12-26:
 
 - WhatsApp gets the label "Send this", a new string (approved): sending fits WhatsApp better than sharing.
 - Share the title as well as the URL on the networks that accept it, as the block does.
-- No share popup, decided with Nilo: every network opens in a new tab, as the block already does, so neither plugin needs JavaScript for it. Remove `share.js` from Machete and give the links `target="_blank"` and `rel="nofollow noopener noreferrer"`.
+- No share popup, decided with Nilo: every network opens in a new tab, as the block already does, so neither plugin needs JavaScript for it. Remove `share.js` from Machete and give the links `target="_blank"` and `rel="nofollow noopener"` (without `noreferrer`, decided on 2026-12-27: `noopener` is enough).
 - Share URLs reviewed on 2026-12-26: keep the current ones, nothing to change for now. No network has a newer plain link that avoids its full site: Facebook's documented `dialog/share` fails without an app ID, `share-offsite` (LinkedIn) redirects to `shareArticle`, `wa.me` redirects to `api.whatsapp.com`, X's documented `intent/tweet` behaves like `intent/post`, and Pinterest only documents its link together with its script. Not checked: what each one shows when logged in.
 - Accessible name: keep the `title` of the links and repeat the same text as `aria-label`. No new strings.
 - Measure the real minimum WordPress version of Machete, going down versions until something fails. The block needs WordPress 6.6, so the card has to explain it on the versions between Machete's minimum and 6.6.
