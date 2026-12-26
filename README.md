@@ -27,7 +27,7 @@ The maintenance mode that ships with WordPress is just a basic lock-down that is
 Adds a "duplicate" link to post, page and most post types lists. Also adds "copy to new draft" function to the post editor.
 
 ### Social Sharing Buttons
-Social sharing done the Machete way. The icons are made as a custom webfont embedded in a minified CSS file that only weighs 5.8KB. The sharing actions use each platform's native share URL.
+Social sharing done the Machete way. The icons are inline SVG, with no icon font and no JavaScript. The sharing actions use each platform's native share URL.
 
 ### WooCommerce Utils
 WooCommerce was designed to work for every possible use case, but that often leads to unexpected behavior. These simple fixes can improve the WooCommerce user experience by making it behave as clients expect.

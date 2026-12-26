@@ -2,8 +2,6 @@
 
 Pending work for Machete, newest ideas last.
 
-- Update and test the Live Preview blueprint (`assets/blueprints/blueprint.json`): it still uses WordPress 6.5 and the `kitchen-sink` extension bundle. Bring it to current versions, test it on Playground, and upload it to the SVN `assets/` folder.
-
 ## Machete 5.5: Social module and Social Share Block
 
 Agreed with Nilo on 2026-12-26. Machete and [Machete Social Share Block](https://github.com/nilovelez/machete-share-block) stay independent and can both be active: Machete adds simple buttons automatically, and the block is the advanced option, placed by hand. Machete does not include the block, neither plugin turns the other off, and they share no settings.
@@ -41,3 +39,13 @@ Decided with Nilo on the mockup:
 5. Card for the block in the modules panel, with the real state of the plugin: install, activate or active, according to the user's permissions. Without a switch of its own. The block needs WordPress 6.6 and Machete 5.9: explain it on older versions.
 6. Notices in the settings of the Social module: recommend the block or, when it is active, warn about duplicate buttons if it is used in the templates.
 7. Test with both plugins active, on a classic and a block theme, on desktop and mobile, with the shortcode and with every state of the card.
+
+## Publishing 5.5
+
+Once Nilo has tested it:
+
+1. Update the screenshots of the Social settings, on the website (`docs/`) and in the SVN `assets/` folder.
+2. Merge `development` into `master`.
+3. Copy the release to the SVN `trunk/` and `tags/5.5`, removing `inc/social/js/`. Nilo commits it.
+4. Tag `v5.5` in git.
+5. Update and test the blueprint of the plugin directory preview (`assets/blueprints/blueprint.json`): it still uses WordPress 6.5 and the `kitchen-sink` extension bundle. Bring it to current versions, test it on Playground, and upload it to the SVN `assets/` folder.

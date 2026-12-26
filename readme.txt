@@ -5,7 +5,7 @@ Tags: optimization, cookies, analytics, maintenance, clone
 Requires PHP: 8.2
 Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 5.4.1
+Stable tag: 5.5
 License: WTFPL
 License URI: http://www.wtfpl.net/txt/copying/
 
@@ -37,7 +37,7 @@ The maintenance mode that ships with WordPress is just a basic lock-down that is
 Adds a "duplicate" link to post, page and most post types lists. Also adds "copy to new draft" function to the post editor.
 
 = Social Sharing Buttons =
-Social sharing done the Machete way. The icons are made as a custom webfont embedded in a minified CSS file that only weighs 5.8KB. The sharing actions use each platform's native share URL.
+Social sharing done the Machete way. The icons are inline SVG, with no icon font and no JavaScript. The sharing actions use each platform's native share URL.
 
 = WooCommerce Utils =
 WooCommerce was designed to work for every possible use case, but that often leads to unexpected behavior. These simple fixes can improve the WooCommerce user experience by making it behave as clients expect.
@@ -76,6 +76,20 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 7. Options WooCommerce should have
 
 == Changelog ==
+
+= 5.5 =
+* Change: Machete now requires WordPress 6.1 or later, the first version compatible with PHP 8.2
+* New: The social sharing buttons have a new look, the same as the Machete Social Share Block plugin, with inline SVG icons instead of the icon font. If your own CSS changes the icons through `a:before`, you will need to update it
+* New: The sharing buttons share the post title on X, WhatsApp and Pinterest
+* New: A card in the modules panel and a notice in the Social settings point to the Machete Social Share Block plugin
+* Change: WhatsApp is shown on every screen size, not only on mobile, with the label "Send this"
+* Change: The share links open in a new tab instead of a popup window, without JavaScript
+* Fix: Setting the sharing buttons to "Disabled" now also turns off the automatic buttons. If you had saved it as disabled and still saw the buttons, you will no longer see them
+* Fix: The `[mct-social-share]` shortcode now works on sites that never saved the Social settings
+* Fix: Posts that print other posts in a loop show a single set of sharing buttons
+* Fix: The shortcode is styled wherever it is used
+* Fix: The maintenance and coming soon modes no longer log a PHP deprecation notice, and keep the admin and lost password pages open on servers where `filter_input()` can't read the request
+* Fix: The Machete icon in the admin menu no longer shows black while the page loads
 
 = 5.4.1 =
 * Checked for compatibility with WordPress 7.2
