@@ -192,8 +192,8 @@ add_action(
 			function () use ( $machete_menu_icon ) {
 				wp_add_inline_style(
 					'admin-menu',
-					'#adminmenu #toplevel_page_machete div.wp-menu-image::before{content:"";display:block;height:20px;background-color:currentColor;' .
-					'-webkit-mask:url(' . $machete_menu_icon . ') center/20px 20px no-repeat;mask:url(' . $machete_menu_icon . ') center/20px 20px no-repeat}'
+					'#adminmenu #toplevel_page_machete div.wp-menu-image::before{content:"";display:block;width:100%;height:20px;background-color:currentColor;' .
+					'-webkit-mask:url(' . $machete_menu_icon . ') center/16px 16px no-repeat;mask:url(' . $machete_menu_icon . ') center/16px 16px no-repeat}'
 				);
 			}
 		);
