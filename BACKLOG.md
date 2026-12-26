@@ -10,6 +10,16 @@ Agreed with Nilo on 2026-12-26. Machete and [Machete Social Share Block](https:/
 
 **It can start:** Social Share Block 1.1.0, whose look Machete copies, was published on 2026-12-26 (tag `v1.1.0`). Its styles are in [`src/style.scss`](https://github.com/nilovelez/machete-share-block/blob/v1.1.0/src/style.scss) and the reasons in its [handoff](https://github.com/nilovelez/machete-share-block/blob/main/docs/HANDOFF.md#the-buttons-look-the-same-on-every-theme). Show Nilo a mockup before the look, the card and the notices, and wait for his approval.
 
+Also decided with Nilo on 2026-12-26:
+
+- WhatsApp gets the label "Send this", a new string (approved): sending fits WhatsApp better than sharing.
+- Share the title as well as the URL on the networks that accept it, as the block does.
+- The share popup (`share.js` opens each network in a 500×500 window; the block opens a new tab) has to be tested first: how each network shows what is shared in a popup and in a tab. Depending on the result, Machete loses the popup or the block gets it.
+- Accessible name: keep the `title` of the links and repeat the same text as `aria-label`. No new strings.
+- Measure the real minimum WordPress version of Machete, going down versions until something fails. The block needs WordPress 6.6, so the card has to explain it on the versions between Machete's minimum and 6.6.
+- The card links to the block in the "Add Plugins" screen, where the user installs and activates it. No install or activate buttons of its own.
+- The duplicate buttons notice is fixed text, shown whenever the block is active. Machete does not look for the block in templates or posts.
+
 1. Fix three bugs, reproduced on 5.4.1 with WordPress 7.2:
    - "Sharing buttons status: Disabled" only turns off the shortcode. The automatic buttons still show: the `the_content` filter and the styles don't check `status`. Careful: `disabled` is the default value, so there are sites that show the buttons without having ever saved the settings. Proposal: make `enabled` the default and respect `disabled` only when it is saved. Sites that saved it and still see the buttons will lose them: say it in the changelog.
    - In a post with a loop that prints the content of other posts, every one of them gets its own buttons, with the same `id`. `is_main_query()` is not enough: compare the post with the queried object.
