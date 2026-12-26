@@ -3,3 +3,21 @@
 Pending work for Machete, newest ideas last.
 
 - Update and test the Live Preview blueprint (`assets/blueprints/blueprint.json`): it still uses WordPress 6.5 and the `kitchen-sink` extension bundle. Bring it to current versions, test it on Playground, and upload it to the SVN `assets/` folder.
+
+## Machete 5.5: Social module and Social Share Block
+
+Agreed with Nilo on 2026-12-26. Machete and [Machete Social Share Block](https://github.com/nilovelez/machete-share-block) stay independent and can both be active: Machete adds simple buttons automatically, and the block is the advanced option, placed by hand. Machete does not include the block, neither plugin turns the other off, and they share no settings.
+
+**Start when the look of Social Share Block 1.1.0 is final**: Machete copies it. Show Nilo a mockup before the look, the card and the notices, and wait for his approval.
+
+1. Fix three bugs, reproduced on 5.4.1 with WordPress 7.2:
+   - "Sharing buttons status: Disabled" only turns off the shortcode. The automatic buttons still show: the `the_content` filter and the styles don't check `status`. Careful: `disabled` is the default value, so there are sites that show the buttons without having ever saved the settings. Proposal: make `enabled` the default and respect `disabled` only when it is saved. Sites that saved it and still see the buttons will lose them: say it in the changelog.
+   - In a post with a loop that prints the content of other posts, every one of them gets its own buttons, with the same `id`. `is_main_query()` is not enough: compare the post with the queried object.
+   - The shortcode prints the buttons without styles in post types that are not active in the settings (pages, by default).
+   - Not a bug here: the LinkedIn link that failed without JavaScript in the block. Machete's links are right without JavaScript.
+2. Make the buttons look the same as the block's: official colors (Facebook `#0866ff`, LinkedIn `#0a66c2`, Pinterest `#e60023`; X and WhatsApp are already right), shape, spacing, hover, system font at 16px, and the block's inline SVG icons instead of the embedded icon font. Protect the text from the theme too: today weight, style and case are only set on the icon. Keep the CSS classes, which people may use in their own styles, and the floating bar on mobile.
+3. Always show WhatsApp, not only in the mobile bar, with the label "Send this", as in the block.
+4. Change the strings that become false. They lose their translations; Nilo has approved it: the description of the module (icon font, 5.8KB), the performance note (6.1KB, measure it again) and "WhatsApp (only on mobile devices)".
+5. Card for the block in the modules panel, with the real state of the plugin: install, activate or active, according to the user's permissions. Without a switch of its own. The block needs WordPress 6.6 and Machete 5.9: explain it on older versions.
+6. Notices in the settings of the Social module: recommend the block or, when it is active, warn about duplicate buttons if it is used in the templates.
+7. Test with both plugins active, on a classic and a block theme, on desktop and mobile, with the shortcode and with every state of the card.
