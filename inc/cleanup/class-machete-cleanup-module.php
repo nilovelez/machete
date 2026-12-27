@@ -146,7 +146,7 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 			array_keys( $this->optimize_array ),
 			array_keys( $this->tweaks_array )
 		);
-		$options       = array_intersect( $options, $valid_options );
+		$options       = array_values( array_intersect( $options, $valid_options ) );
 
 		if ( count( $options ) > 0 ) {
 			$num_options = count( $options );

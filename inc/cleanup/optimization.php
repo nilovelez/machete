@@ -169,7 +169,7 @@ if ( in_array( 'pdf_thumbnails', $this->settings, true ) ) {
 
 // remove the capital_P_dangit filter.
 if ( in_array( 'capital_P_dangit', $this->settings, true ) ) {
-	foreach ( array( 'the_content', 'the_title', 'wp_title', 'comment_text' ) as $machete_filter ) {
+	foreach ( array( 'the_content', 'the_title', 'wp_title', 'document_title', 'comment_text', 'widget_text_content' ) as $machete_filter ) {
 		$machete_priority = has_filter( $machete_filter, 'capital_P_dangit' );
 		if ( false !== $machete_priority ) {
 			remove_filter( $machete_filter, 'capital_P_dangit', $machete_priority );

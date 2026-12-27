@@ -98,6 +98,8 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 * Fix: "Empty trash every week" now works. If you had it enabled, items that have been in the trash for more than 7 days will be permanently deleted
 * Fix: "Limit Post Revisions" now also applies when saving from the block editor, and no longer overrides your own `WP_POST_REVISIONS` value
 * Fix: The PDF thumbnails option now also applies to uploads from the block editor
+* Fix: The capital_P_dangit option now also applies to the browser tab title and to text widgets
+* Fix: Saving the optimization options with an unknown value no longer logs a PHP warning
 
 = 5.4.1 =
 * Checked for compatibility with WordPress 7.2
