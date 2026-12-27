@@ -55,7 +55,7 @@ Started on 2026-12-27: go through the Optimization module and drop what WordPres
 
 - Optimization Tweaks, done: removed "Disable Global CSS" (it never ran: it hooked `after_setup_theme` from `init`) and "Remove oEmbed Scripts" (WordPress loads `wp-embed.js` only where needed since 5.9); fixed "remove jQuery-migrate" on 6.5 or later. "Remove block editor CSS" is kept, but it only removes the general stylesheet, not per-block styles, and did not remove it with Twenty Twenty-Five on 7.2.
 - Feature cleanup, done: removed "Slow Heartbeat" (the editor screens set their own interval) and "JS Comment reply" (it always dequeued the script; the 30 most popular themes and the latest default ones already load it only where needed). Fixed "Empty trash every week" (never applied) and "Limit Post Revisions" (only applied to admin requests) by defining the constants while plugins load, and PDF thumbnails for REST uploads. "Emojicons" is meant for the frontend only. Fixed "capital_P_dangit" on `document_title` and `widget_text_content`, and the PHP warning when saving an unknown option.
-- Header cleanup, done: removed "WLW" (no longer printed since 6.3), "adjacent_posts" (not printed since 5.6) and "dns-prefetch" (it only removed hints added by themes and plugins). Added "discovery_links" for the REST API and oEmbed discovery links. Decided not to touch the `X-Powered-By` and `X-Redirect-By` headers.
+- Header cleanup, done: removed "WLW" (no longer printed since 6.3), "adjacent_posts" (not printed since 5.6) and "dns-prefetch" (it only removed hints added by themes and plugins). Added "rest_discovery" and "oembed_discovery", separate options for each kind of discovery link. Decided not to touch the `X-Powered-By` and `X-Redirect-By` headers.
 
 ## Publishing 5.5
 

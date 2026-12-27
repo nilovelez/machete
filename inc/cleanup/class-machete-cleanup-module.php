@@ -37,13 +37,14 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 		);
 
 		$this->cleanup_array = array(
-			'rsd_link'        => array(),
-			'feed_links'      => array(),
-			'feed_generator'  => array(),
-			'shortlink'       => array(),
-			'wp_generator'    => array(),
-			'ver'             => array(),
-			'discovery_links' => array(),
+			'rsd_link'         => array(),
+			'feed_links'       => array(),
+			'feed_generator'   => array(),
+			'shortlink'        => array(),
+			'wp_generator'     => array(),
+			'ver'              => array(),
+			'rest_discovery'   => array(),
+			'oembed_discovery' => array(),
 		);
 
 		$this->optimize_array = array(

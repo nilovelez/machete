@@ -18,7 +18,8 @@ feed_generator
 shortlink
 wp_generator
 ver
-discovery_links
+rest_discovery
+oembed_discovery
 
 FEATURE CLEANUP
 emojicons
@@ -106,10 +107,14 @@ if ( in_array( 'ver', $this->settings, true ) && ! is_admin() ) {
 	);
 }
 
-// remove the REST API and oEmbed discovery links.
-if ( in_array( 'discovery_links', $this->settings, true ) && ! is_admin() ) {
+// remove the REST API discovery link, both from the header and the HTTP headers.
+if ( in_array( 'rest_discovery', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
 	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+}
+
+// remove the oEmbed discovery links.
+if ( in_array( 'oembed_discovery', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 }
 
