@@ -7,6 +7,7 @@
 * New: A card in the modules panel and a notice in the Social settings point to the Machete Social Share Block plugin
 * Change: WhatsApp is shown on every screen size, not only on mobile, with the label "Send this"
 * Change: The share links open in a new tab instead of a popup window, without JavaScript
+* Change: On sites that never saved the Social settings, the X button now comes before Facebook, as in the settings screen
 * Fix: Setting the sharing buttons to "Disabled" now also turns off the automatic buttons. If you had saved it as disabled and still saw the buttons, you will no longer see them
 * Fix: The `[mct-social-share]` shortcode now works on sites that never saved the Social settings
 * Fix: Posts that print other posts in a loop show a single set of sharing buttons
