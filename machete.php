@@ -82,6 +82,11 @@ foreach ( $machete->modules as $machete_module ) {
 	);
 }
 
+// Constants have to be defined before init.
+if ( $machete->modules['cleanup']->params['is_active'] ) {
+	$machete->modules['cleanup']->define_constants();
+}
+
 // Main init.
 add_action(
 	'init',

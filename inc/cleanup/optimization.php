@@ -26,8 +26,6 @@ FEATURE CLEANUP
 emojicons
 pdf_thumbnails
 limit_revisions
-slow_heartbeat
-comments_reply_feature
 empty_trash_soon
 capital_P_dangit
 medium_large_size
@@ -160,61 +158,13 @@ if ( in_array( 'emojicons', $this->settings, true ) ) {
 	}
 }
 
-if ( in_array( 'pdf_thumbnails', $this->settings, true ) && is_admin() ) {
+if ( in_array( 'pdf_thumbnails', $this->settings, true ) ) {
 	add_filter(
 		'fallback_intermediate_image_sizes',
 		function () {
 			return array();
 		}
 	);
-}
-
-if ( in_array( 'limit_revisions', $this->settings, true ) && is_admin() ) {
-	if ( defined( 'WP_POST_REVISIONS' ) && ( WP_POST_REVISIONS !== false ) ) {
-		add_filter(
-			'wp_revisions_to_keep',
-			function ( $num, $post ) {
-				$num  = null; // To prevent WPCS warning.
-				$post = null; // To prevent WPCS warning.
-				return 5;
-			},
-			10,
-			2
-		);
-	}
-}
-
-// Slow default heartbeat.
-if ( in_array( 'slow_heartbeat', $this->settings, true ) && is_admin() ) {
-	add_filter(
-		'heartbeat_settings',
-		function ( $settings ) {
-			$settings['interval'] = 60;
-			return $settings;
-		}
-	);
-}
-
-if ( in_array( 'comments_reply_feature', $this->settings, true ) && ! is_admin() ) {
-	// Only load the comment-reply.js when needed.
-	add_action(
-		'wp_print_scripts',
-		function () {
-			if ( is_singular() && ( get_option( 'thread_comments' ) === 1 ) && comments_open() && have_comments() ) {
-				wp_enqueue_script( 'comment-reply' );
-			} else {
-				wp_dequeue_script( 'comment-reply' );
-			}
-		},
-		100
-	);
-}
-
-// Empty trash sooner.
-if ( in_array( 'empty_trash_soon', $this->settings, true ) ) {
-	if ( ! defined( 'EMPTY_TRASH_DAYS' ) ) {
-		define( 'EMPTY_TRASH_DAYS', 7 );
-	}
 }
 
 // remove the capital_P_dangit filter.

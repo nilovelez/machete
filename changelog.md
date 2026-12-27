@@ -16,6 +16,11 @@
 * Removed: The "Disable Global CSS" option, which had no effect
 * Removed: The "Remove oEmbed Scripts" option. Since WordPress 5.9 the script is only loaded on pages that embed a WordPress post
 * Fix: The option to remove jQuery Migrate works again on WordPress 6.5 or later
+* Removed: The "Slow Heartbeat" option, which had no effect: the editor screens set their own interval
+* Removed: The "JS Comment reply" option, which removed the script even when it was needed. Themes already load it only when needed
+* Fix: "Empty trash every week" now works. If you had it enabled, items that have been in the trash for more than 7 days will be permanently deleted
+* Fix: "Limit Post Revisions" now also applies when saving from the block editor, and no longer overrides your own `WP_POST_REVISIONS` value
+* Fix: The PDF thumbnails option now also applies to uploads from the block editor
 
 ## 5.4.1
 * Checked for compatibility with WordPress 7.2

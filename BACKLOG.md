@@ -54,7 +54,9 @@ Found on 2026-12-27 while making the same changes in Social Share Block:
 Started on 2026-12-27: go through the Optimization module and drop what WordPress no longer needs, checked on 6.1 to 7.2.
 
 - Optimization Tweaks, done: removed "Disable Global CSS" (it never ran: it hooked `after_setup_theme` from `init`) and "Remove oEmbed Scripts" (WordPress loads `wp-embed.js` only where needed since 5.9); fixed "remove jQuery-migrate" on 6.5 or later. "Remove block editor CSS" is kept, but it only removes the general stylesheet, not per-block styles, and did not remove it with Twenty Twenty-Five on 7.2.
-- Next: Feature cleanup, then Header cleanup.
+- Feature cleanup, done: removed "Slow Heartbeat" (the editor screens set their own interval) and "JS Comment reply" (it always dequeued the script; the 30 most popular themes and the latest default ones already load it only where needed). Fixed "Empty trash every week" (never applied) and "Limit Post Revisions" (only applied to admin requests) by defining the constants while plugins load, and PDF thumbnails for REST uploads. "Emojicons" is meant for the frontend only. Pending a decision: "capital_P_dangit" leaves the filter on `document_title` and `widget_text_content`.
+- Found while testing, pending a decision: saving the cleanup options with an invalid value in the request logs a PHP warning (`save_settings` loops by index after `array_intersect`).
+- Next: Header cleanup.
 
 ## Publishing 5.5
 

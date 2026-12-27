@@ -49,20 +49,18 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 		);
 
 		$this->optimize_array = array(
-			'emojicons'              => array(),
-			'pdf_thumbnails'         => array(),
-			'limit_revisions'        => array(),
-			'slow_heartbeat'         => array(),
-			'comments_reply_feature' => array(),
-			'empty_trash_soon'       => array(),
-			'capital_P_dangit'       => array(),
-			'medium_large_size'      => array(),
-			'1536x1536_size'         => array(),
-			'2048x2048_size'         => array(),
-			'comment_autolinks'      => array(),
-			'random_content'         => array(),
-			'disable_login_langs'    => array(),
-			'disable_editor'         => array(),
+			'emojicons'           => array(),
+			'pdf_thumbnails'      => array(),
+			'limit_revisions'     => array(),
+			'empty_trash_soon'    => array(),
+			'capital_P_dangit'    => array(),
+			'medium_large_size'   => array(),
+			'1536x1536_size'      => array(),
+			'2048x2048_size'      => array(),
+			'comment_autolinks'   => array(),
+			'random_content'      => array(),
+			'disable_login_langs' => array(),
+			'disable_editor'      => array(),
 		);
 
 		$this->tweaks_array = array(
@@ -74,6 +72,23 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 			'big_image_scaling' => array(),
 			'gutenberg_css'     => array(),
 		);
+	}
+	/**
+	 * Defines the WordPress constants changed by some options.
+	 * Must run while the plugins are loading: WordPress sets their defaults right after plugins_loaded.
+	 */
+	public function define_constants() {
+		$this->read_settings();
+
+		// Empty trash sooner.
+		if ( in_array( 'empty_trash_soon', $this->settings, true ) && ! defined( 'EMPTY_TRASH_DAYS' ) ) {
+			define( 'EMPTY_TRASH_DAYS', 7 );
+		}
+
+		// Limit post revisions.
+		if ( in_array( 'limit_revisions', $this->settings, true ) && ! defined( 'WP_POST_REVISIONS' ) ) {
+			define( 'WP_POST_REVISIONS', 5 );
+		}
 	}
 	/**
 	 * Executes code related to the front-end.

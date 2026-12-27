@@ -53,59 +53,51 @@ $this->cleanup_array['wp_resource_hints'] = array(
 );
 
 /* Optimize array */
-$this->optimize_array['emojicons']              = array(
+$this->optimize_array['emojicons']           = array(
 	'title'       => __( 'Emojicons', 'machete' ),
 	'description' => __( 'Remove lots of emoji styles and scripts from the header, RSS, mail function, tinyMCE editor...', 'machete' ),
 );
-$this->optimize_array['pdf_thumbnails']         = array(
+$this->optimize_array['pdf_thumbnails']      = array(
 	'title'       => __( 'PDF Thumbnails', 'machete' ),
 	'description' => __( 'Starting with 4.7, WordPress tries to make thumbnails from each PDF you upload, potentially crashing your server if GhostScript and ImageMagick aren\'t properly configured. This option disables PDF thumbnails.', 'machete' ),
 );
-$this->optimize_array['limit_revisions']        = array(
+$this->optimize_array['limit_revisions']     = array(
 	'title'       => __( 'Limit Post Revisions', 'machete' ),
 	'description' => __( 'Limits the number of stored revisions to 5 only if WP_POST_REVISIONS constant has not been defined.', 'machete' ),
 );
-$this->optimize_array['slow_heartbeat']         = array( // @fpuente addons
-	'title'       => __( 'Slow Heartbeat', 'machete' ),
-	'description' => __( 'By default, heartbeat makes a post call every 15 seconds on post edit pages. Change to 60 seconds (less CPU usage).', 'machete' ),
-);
-$this->optimize_array['comments_reply_feature'] = array( // @fpuente addons
-	'title'       => __( 'JS Comment reply', 'machete' ),
-	'description' => __( 'Load the comment-reply JS file only when needed.', 'machete' ),
-);
-$this->optimize_array['empty_trash_soon']       = array( // @fpuente addons
+$this->optimize_array['empty_trash_soon']    = array( // @fpuente addons
 	'title'       => __( 'Empty trash every week', 'machete' ),
 	'description' => __( 'You can shorten the time posts are kept in the trash, which is 30 days by default, to 1 week.', 'machete' ),
 );
-$this->optimize_array['capital_P_dangit']       = array(
+$this->optimize_array['capital_P_dangit']    = array(
 	'title'       => __( 'capital_P_dangit', 'machete' ),
 	'description' => __( 'Removes the filter that converts Wordpress to WordPress in every dang title, content or comment text.', 'machete' ),
 );
-$this->optimize_array['medium_large_size']      = array(
+$this->optimize_array['medium_large_size']   = array(
 	'title'       => __( 'medium_large thumbnail', 'machete' ),
 	'description' => __( 'Prevents WordPress from generating the medium_large 768px thumbnail size of image uploads.', 'machete' ),
 );
-$this->optimize_array['1536x1536_size']         = array(
+$this->optimize_array['1536x1536_size']      = array(
 	'title'       => __( '1536x1536 thumbnail', 'machete' ),
 	'description' => __( 'Prevents WordPress from generating the 1536x1536 thumbnail size of image uploads.', 'machete' ),
 );
-$this->optimize_array['2048x2048_size']         = array(
+$this->optimize_array['2048x2048_size']      = array(
 	'title'       => __( '2048x2048 thumbnail', 'machete' ),
 	'description' => __( 'Prevents WordPress from generating the 2048x2048 thumbnail size of image uploads.', 'machete' ),
 );
-$this->optimize_array['comment_autolinks']      = array(
+$this->optimize_array['comment_autolinks']   = array(
 	'title'       => __( 'No comment autolinks', 'machete' ),
 	'description' => __( 'URLs in comments are converted to links by default. This feature is often exploited by spammers.', 'machete' ),
 );
-$this->optimize_array['random_content']         = array(
+$this->optimize_array['random_content']      = array(
 	'title'       => __( 'Random content redirect', 'machete' ),
 	'description' => __( 'Disables the /random/ URLs, added in WordPress 7.2, that redirect visitors to a random post. Each visit runs a slow random query on the database.', 'machete' ),
 );
-$this->optimize_array['disable_login_langs']    = array(
+$this->optimize_array['disable_login_langs'] = array(
 	'title'       => __( 'Disable login languages', 'machete' ),
 	'description' => __( 'WordPress shows a language switcher at the bottom of the login screen. It\'s not need if you only use one language.', 'machete' ),
 );
-$this->optimize_array['disable_editor']         = array(
+$this->optimize_array['disable_editor']      = array(
 	'title'       => __( 'Plugin and theme editor', 'machete' ),
 	'description' => __( 'Disables the plugins and theme editor. A mostly useless tool that can be very dangerous in the wrong hands.', 'machete' ),
 );
