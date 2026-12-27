@@ -45,6 +45,7 @@ Decided with Nilo on the mockup:
 Found on 2026-12-27 while making the same changes in Social Share Block:
 
 - The Facebook icon looks smaller than the others: its drawing has a margin inside the 24 × 24 box, so at 16px it is 13.3px. In `inc/social/class-machete-social-module.php`, change its `viewBox` from `0 0 24 24` to `2 2 20 20`, as the block already does (approved by Nilo for the block). The drawing and the size of the button stay the same.
+- The X icon has a margin too. In the same file, change its `viewBox` from `0 0 24 24` to `1.25 1.2 21.6 21.6`, as in the block (approved by Nilo for the block): at 16px it goes from 14.4 × 13 to 16 × 14.5px.
 - X is not first until the settings of the module are saved: `default_settings` still lists `facebook` before `twitter`, so a site that never saved them shows Facebook first. Swap them, so that the order is the same as in the settings and in the block.
 
 ## Publishing 5.5
