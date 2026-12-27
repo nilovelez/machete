@@ -49,11 +49,14 @@ if ( ! function_exists( 'is_woocommerce' ) && isset( $machete->modules['woocomme
 				continue;
 			}
 			include plugin_dir_path( __FILE__ ) . 'templates/machete-module.php';
-			if ( 'social' === $machete_slug ) {
-				include plugin_dir_path( __FILE__ ) . 'templates/share-block.php';
-			}
 		}
 		?>
+		</div>
+
+		<h2><?php esc_html_e( 'External Modules', 'machete' ); ?></h2>
+
+		<div class="machete-module-list">
+			<?php require plugin_dir_path( __FILE__ ) . 'templates/share-block.php'; ?>
 		</div>
 
 

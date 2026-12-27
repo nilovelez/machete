@@ -36,7 +36,7 @@ if ( ! $machete_share_block['active'] ) {
 	<div class="machete-module-text">
 		<h3>Social Share Block</h3>
 
-		<div class="machete-module-description"><?php esc_html_e( 'The advanced option: a block you place wherever you want, with your choice of networks, order and colors.', 'machete' ); ?></div>
+		<div class="machete-module-description"><?php esc_html_e( 'A separate plugin and the advanced alternative to the social sharing module: a block you place wherever you want, with your choice of networks, order and colors.', 'machete' ); ?></div>
 
 		<?php if ( $machete_note ) { ?>
 		<p class="machete-module-note"><?php echo esc_html( $machete_note ); ?></p>

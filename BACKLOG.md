@@ -24,6 +24,7 @@ Decided with Nilo on the mockup:
 - Buttons keep Machete's 40 px height (padding 8px 12px), not the block's 32 px. The block will move to 40 px: noted in its backlog. On mobile the bar stays 48 px high, with 24 px icons.
 - Performance note in the format of the Cookies module: the size, with the gzipped size in an `<abbr title>`. Measure both on the plugin.
 - The card is grey while the block is not active.
+- Decided on 2026-12-27: the card goes in its own "External Modules" section below the modules, as the panel had until commit b4fcc7e, so it reads as a separate plugin. No generic `is_external` mechanism yet: build it when there is a second external plugin.
 - The notice that recommends the block is only shown to who can follow it: WordPress 6.6 or later and permission to install or activate plugins.
 - Decided: raise the minimum WordPress version from 5.9 to 6.1, the first one compatible with PHP 8.2 according to [the official table](https://make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/). Say it in the changelog.
 
