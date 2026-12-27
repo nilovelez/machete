@@ -23,6 +23,10 @@
 * Fix: The PDF thumbnails option now also applies to uploads from the block editor
 * Fix: The capital_P_dangit option now also applies to the browser tab title and to text widgets
 * Fix: Saving the optimization options with an unknown value no longer logs a PHP warning
+* New: Header cleanup option to remove the REST API and oEmbed discovery links without disabling the REST API
+* Removed: The "WLW" option, as WordPress no longer adds that link since 6.3
+* Removed: The "adjacent_posts" option, which had no effect
+* Removed: The "dns-prefetch" option, which only removed the hints added by themes and plugins, and could make pages slower
 
 ## 5.4.1
 * Checked for compatibility with WordPress 7.2

@@ -109,14 +109,12 @@
 						<h4>Header cleanup <span class="badge badge-safe">Completely safe</span></h4>
 						<ul>
 							<li><strong>RSD:</strong> removes the Really Simple Discovery links, used for automatic pingbacks.</li>
-							<li><strong>WLW:</strong> removes the link to <code>wlwmanifest.xml</code>, only needed by Windows Live Writer.</li>
 							<li><strong>Feed links:</strong> removes the automatic RSS links. Feeds still work.</li>
 							<li><strong>Feed generator:</strong> removes the generator tag from RSS feeds.</li>
-							<li><strong>Adjacent posts:</strong> removes the next and previous post links from the header.</li>
 							<li><strong>Shortlink:</strong> removes the shortlink URL from the header.</li>
 							<li><strong>Generator tags:</strong> removes the WordPress and WooCommerce generator meta tags, used by attackers to detect the WordPress version.</li>
 							<li><strong>Version strings:</strong> removes the <code>?ver=</code> query string from styles and scripts.</li>
-							<li><strong>DNS prefetch:</strong> removes the <code>dns-prefetch</code> links from the header.</li>
+							<li><strong>Discovery links:</strong> removes the REST API and oEmbed discovery links. The REST API keeps working.</li>
 						</ul>
 						<h4>Feature cleanup <span class="badge badge-warning">Mostly safe</span></h4>
 						<ul>

@@ -15,41 +15,33 @@ $this->params['full_title']  = __( 'WordPress Optimization', 'machete' );
 $this->params['description'] = __( 'Reduces much of the legacy code bloat in WordPress page headers. It also has some tweaks to make your site faster and safer.', 'machete' );
 
 /* Cleanup array */
-$this->cleanup_array['rsd_link']          = array(
+$this->cleanup_array['rsd_link']        = array(
 	'title'       => __( 'RSD', 'machete' ),
 	'description' => __( 'Remove Really Simple Discovery (RSD) links. They are used for automatic pingbacks.', 'machete' ),
 );
-$this->cleanup_array['wlwmanifest']       = array(
-	'title'       => __( 'WLW', 'machete' ),
-	'description' => __( 'Remove the link to wlwmanifest.xml. It is needed to support Windows Live Writer. Yes, seriously.', 'machete' ),
-);
-$this->cleanup_array['feed_links']        = array(
+$this->cleanup_array['feed_links']      = array(
 	'title'       => __( 'feed_links', 'machete' ),
 	'description' => __( 'Remove Automatics RSS links. RSS will still work, but you will need to provide your own links.', 'machete' ),
 );
-$this->cleanup_array['feed_generator']    = array(
+$this->cleanup_array['feed_generator']  = array(
 	'title'       => __( 'feed_generator', 'machete' ),
 	'description' => __( 'Remove generator tag from RSS feeds.', 'machete' ),
 );
-$this->cleanup_array['next_prev']         = array(
-	'title'       => __( 'adjacent_posts', 'machete' ),
-	'description' => __( 'Remove the next and previous post links from the header', 'machete' ),
-);
-$this->cleanup_array['shortlink']         = array(
+$this->cleanup_array['shortlink']       = array(
 	'title'       => __( 'shortlink', 'machete' ),
 	'description' => __( 'Remove the shortlink url from header', 'machete' ),
 );
-$this->cleanup_array['wp_generator']      = array(
+$this->cleanup_array['wp_generator']    = array(
 	'title'       => __( 'wp_generator', 'machete' ),
 	'description' => __( 'Remove WordPress and WooCommerce meta generator tags. Used by attackers to detect the WordPress version.', 'machete' ),
 );
-$this->cleanup_array['ver']               = array(
+$this->cleanup_array['ver']             = array(
 	'title'       => __( 'version', 'machete' ),
 	'description' => __( 'Remove WordPress version var (?ver=) after styles and scripts. Used by attackers to detect the WordPress version.', 'machete' ),
 );
-$this->cleanup_array['wp_resource_hints'] = array(
-	'title'       => __( 'dns-prefetch', 'machete' ),
-	'description' => __( 'Removes dns-prefetch links from the header', 'machete' ),
+$this->cleanup_array['discovery_links'] = array(
+	'title'       => __( 'discovery_links', 'machete' ),
+	'description' => __( 'Remove the REST API and oEmbed discovery links from the header. The REST API keeps working, but other sites will no longer show your posts as embeds.', 'machete' ),
 );
 
 /* Optimize array */

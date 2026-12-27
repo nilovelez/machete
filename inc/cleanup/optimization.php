@@ -13,14 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 HEADER CLEANUP
 rsd_link
-wlwmanifest
 feed_links
 feed_generator
-next_prev
 shortlink
 wp_generator
 ver
-wp_resource_hints
+discovery_links
 
 FEATURE CLEANUP
 emojicons
@@ -55,11 +53,6 @@ if ( in_array( 'rsd_link', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'rsd_link' );
 }
 
-// remove wlwmanifest.xml (needed to support windows live writer).
-if ( in_array( 'wlwmanifest', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'wlwmanifest_link' );
-}
-
 // remove rss feed and exta feed links
 // (make sure you add them in yourself if you are using as RSS service.
 if ( in_array( 'feed_links', $this->settings, true ) && ! is_admin() ) {
@@ -76,12 +69,6 @@ if ( in_array( 'feed_generator', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'rdf_header', 'the_generator' );
 	remove_action( 'opml_head', 'the_generator' );
 	remove_action( 'app_head', 'the_generator' );
-}
-
-// remove the next and previous post links.
-if ( in_array( 'next_prev', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'adjacent_posts_rel_link', 10, 0 );
-	remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10, 0 );
 }
 
 // remove the shortlink url from header.
@@ -119,9 +106,11 @@ if ( in_array( 'ver', $this->settings, true ) && ! is_admin() ) {
 	);
 }
 
-// remove s.w.org dns-prefetch.
-if ( in_array( 'wp_resource_hints', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'wp_resource_hints', 2 );
+// remove the REST API and oEmbed discovery links.
+if ( in_array( 'discovery_links', $this->settings, true ) && ! is_admin() ) {
+	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 }
 
 // Disable login languages.
