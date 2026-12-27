@@ -90,6 +90,9 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 * Fix: The shortcode is styled wherever it is used
 * Fix: The maintenance and coming soon modes no longer log a PHP deprecation notice, and keep the admin and lost password pages open on servers where `filter_input()` can't read the request
 * Fix: The Machete icon in the admin menu no longer shows black while the page loads
+* Removed: The "Disable Global CSS" option, which had no effect
+* Removed: The "Remove oEmbed Scripts" option. Since WordPress 5.9 the script is only loaded on pages that embed a WordPress post
+* Fix: The option to remove jQuery Migrate works again on WordPress 6.5 or later
 
 = 5.4.1 =
 * Checked for compatibility with WordPress 7.2

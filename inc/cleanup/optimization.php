@@ -42,11 +42,9 @@ OPTIMIZATION TWEAKS
 json_api
 xmlrpc
 jquery-migrate
-oembed_scripts
 jpeg_quality
 big_image_scaling
 gutenberg_css
-disable_global_css
 */
 
 
@@ -377,20 +375,23 @@ if ( in_array( 'xmlrpc', $this->settings, true ) ) {
 	);
 }
 
-if ( in_array( 'jquery-migrate', $this->settings, true ) ) {
-	global $wp_scripts;
-	if ( ! empty( $wp_scripts->registered['jquery'] ) ) {
-		$wp_scripts->registered['jquery']->deps = array_diff(
-			$wp_scripts->registered['jquery']->deps,
-			array( 'jquery-migrate' )
-		);
-	}
-}
+// Remove jQuery Migrate from the frontend.
+if ( in_array( 'jquery-migrate', $this->settings, true ) && ! is_admin() ) {
+	$machete_remove_jquery_migrate = function ( $scripts ) {
+		if ( ! empty( $scripts->registered['jquery'] ) ) {
+			$scripts->registered['jquery']->deps = array_diff(
+				$scripts->registered['jquery']->deps,
+				array( 'jquery-migrate' )
+			);
+		}
+	};
 
-// Remove oEmbed Scripts.
-if ( in_array( 'oembed_scripts', $this->settings, true ) && ! is_admin() ) {
-	// Since WordPress 4.4, oEmbed is installed and available by default. WordPress assumes you’ll want to easily embed media like tweets and YouTube videos so includes the scripts as standard. If you don’t need oEmbed, you can remove it.
-	wp_deregister_script( 'wp-embed' );
+	// The default scripts may not be registered yet: since WordPress 6.5 they usually aren't at this point.
+	if ( did_action( 'wp_default_scripts' ) ) {
+		$machete_remove_jquery_migrate( wp_scripts() );
+	} else {
+		add_action( 'wp_default_scripts', $machete_remove_jquery_migrate );
+	}
 }
 
 if ( in_array( 'jpeg_quality', $this->settings, true ) ) {
@@ -419,23 +420,5 @@ if ( in_array( 'gutenberg_css', $this->settings, true ) ) {
 			wp_dequeue_style( 'wc-block-style' );              // WooCommerce.
 		},
 		100
-	);
-}
-
-if ( in_array( 'disable_global_css', $this->settings, true ) && ! is_admin() ) {
-	add_action(
-		'after_setup_theme',
-		function () {
-			// remove SVG and global styles.
-			remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
-
-			// remove wp_footer actions which add's global inline styles.
-			remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
-
-			// remove render_block filters which adding unnecessary stuff.
-			remove_filter( 'render_block', 'wp_render_duotone_support' );
-			remove_filter( 'render_block', 'wp_restore_group_inner_container' );
-			remove_filter( 'render_block', 'wp_render_layout_support_flag' );
-		}
 	);
 }

@@ -66,15 +66,13 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 		);
 
 		$this->tweaks_array = array(
-			'ai_support'         => array(),
-			'json_api'           => array(),
-			'xmlrpc'             => array(),
-			'jquery-migrate'     => array(),
-			'oembed_scripts'     => array(),
-			'jpeg_quality'       => array(),
-			'big_image_scaling'  => array(),
-			'gutenberg_css'      => array(),
-			'disable_global_css' => array(),
+			'ai_support'        => array(),
+			'json_api'          => array(),
+			'xmlrpc'            => array(),
+			'jquery-migrate'    => array(),
+			'jpeg_quality'      => array(),
+			'big_image_scaling' => array(),
+			'gutenberg_css'     => array(),
 		);
 	}
 	/**

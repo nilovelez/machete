@@ -49,6 +49,13 @@ Found on 2026-12-27 while making the same changes in Social Share Block:
 - The X icon has a margin too. In the same file, change its `viewBox` from `0 0 24 24` to `1.25 1.2 21.6 21.6`, as in the block (approved by Nilo for the block): at 16px it goes from 14.4 × 13 to 16 × 14.5px.
 - X is not first until the settings of the module are saved: `default_settings` still lists `facebook` before `twitter`, so a site that never saved them shows Facebook first. Swap them, so that the order is the same as in the settings and in the block.
 
+## Optimization options review
+
+Started on 2026-12-27: go through the Optimization module and drop what WordPress no longer needs, checked on 6.1 to 7.2.
+
+- Optimization Tweaks, done: removed "Disable Global CSS" (it never ran: it hooked `after_setup_theme` from `init`) and "Remove oEmbed Scripts" (WordPress loads `wp-embed.js` only where needed since 5.9); fixed "remove jQuery-migrate" on 6.5 or later. "Remove block editor CSS" is kept, but it only removes the general stylesheet, not per-block styles, and did not remove it with Twenty Twenty-Five on 7.2.
+- Next: Feature cleanup, then Header cleanup.
+
 ## Publishing 5.5
 
 Once Nilo has tested it:
