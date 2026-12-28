@@ -31,6 +31,7 @@ medium_large_size
 1536x1536_size
 2048x2048_size
 comment_autolinks
+self_pingbacks
 random_content
 disable_login_langs
 disable_editor
@@ -241,6 +242,23 @@ if ( in_array( '2048x2048_size', $this->settings, true ) ) {
 
 if ( in_array( 'comment_autolinks', $this->settings, true ) && ! is_admin() ) {
 	remove_filter( 'comment_text', 'make_clickable', 9 );
+}
+
+// Don't send pingbacks to this site when a post links to other posts of its own.
+if ( in_array( 'self_pingbacks', $this->settings, true ) ) {
+	add_action(
+		'pre_ping',
+		function ( &$links ) {
+			// Compare without the scheme, to also catch http links on https sites.
+			$home = preg_replace( '#^https?://#i', '', trailingslashit( home_url() ) );
+			foreach ( $links as $key => $link ) {
+				$address = preg_replace( '#^https?://#i', '', trailingslashit( $link ) );
+				if ( 0 === stripos( $address, $home ) ) {
+					unset( $links[ $key ] );
+				}
+			}
+		}
+	);
 }
 
 // disable the /random/ content redirect (WordPress 7.2). Also needed in the admin, where the rewrite rules are generated.

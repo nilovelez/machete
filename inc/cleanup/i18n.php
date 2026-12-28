@@ -85,6 +85,10 @@ $this->optimize_array['comment_autolinks']   = array(
 	'title'       => __( 'No comment autolinks', 'machete' ),
 	'description' => __( 'URLs in comments are converted to links by default. This feature is often exploited by spammers.', 'machete' ),
 );
+$this->optimize_array['self_pingbacks']      = array(
+	'title'       => __( 'self_pingbacks', 'machete' ),
+	'description' => __( 'Do not send pingbacks to your own site when you link to your own posts.', 'machete' ),
+);
 $this->optimize_array['random_content']      = array(
 	'title'       => __( 'Random content redirect', 'machete' ),
 	'description' => __( 'Disables the /random/ URLs, added in WordPress 7.2, that redirect visitors to a random post. Each visit runs a slow random query on the database.', 'machete' ),

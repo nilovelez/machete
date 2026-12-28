@@ -5,6 +5,7 @@
 * New: The sharing buttons share the post title on X, WhatsApp and Pinterest
 * New: A card in the modules panel and a notice in the Social settings point to the Machete Social Share Block plugin
 * New: Header cleanup options to remove the REST API and the oEmbed discovery links without disabling the REST API
+* New: Feature cleanup option to stop WordPress from sending pingbacks to your own site
 * Change: Machete now requires WordPress 6.1 or later, the first version compatible with PHP 8.2
 * Change: WhatsApp is shown on every screen size, not only on mobile, with the label "Send this"
 * Change: The share links open in a new tab instead of a popup window, without JavaScript
