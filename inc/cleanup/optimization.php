@@ -84,39 +84,20 @@ if ( in_array( 'wp_generator', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'wp_generator' );
 }
 
-// remove ver= after style and script links.
-if ( in_array( 'ver', $this->settings, true ) && ! is_admin() ) {
-	add_filter(
-		'style_loader_src',
-		function ( $src ) {
-			if ( strpos( $src, 'ver=' ) ) {
-				$src = remove_query_arg( 'ver', $src );
-			}
+// Replace the version in the ?ver= of styles and scripts with a hash, so it still changes on every update.
+// Also applied in the admin: since WordPress 7.2 the login screen prefetches admin files, and the URLs have to match.
+if ( in_array( 'ver', $this->settings, true ) ) {
+	$machete_hash_version = function ( $src ) {
+		if ( ! is_string( $src ) || ! preg_match( '/[?&]ver=([^&#]+)/', $src, $version ) ) {
 			return $src;
-		},
-		9999
-	);
-	add_filter(
-		'script_loader_src',
-		function ( $src ) {
-			if ( strpos( $src, 'ver=' ) ) {
-				$src = remove_query_arg( 'ver', $src );
-			}
-			return $src;
-		},
-		9999
-	);
-}
-
-// remove the REST API discovery link, both from the header and the HTTP headers.
-if ( in_array( 'rest_discovery', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
-	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
-}
-
-// remove the oEmbed discovery links.
-if ( in_array( 'oembed_discovery', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+		}
+		// The address is part of the hash, so files with the same version don't share it.
+		$hash = substr( wp_hash( $version[1] . '|' . strtok( $src, '?' ) ), 0, 8 );
+		return preg_replace( '/([?&])ver=[^&#]+/', '${1}ver=' . $hash, $src, 1 );
+	};
+	add_filter( 'style_loader_src', $machete_hash_version, 9999 );
+	add_filter( 'script_loader_src', $machete_hash_version, 9999 );
+	add_filter( 'script_module_loader_src', $machete_hash_version, 9999 );
 }
 
 // Disable login languages.

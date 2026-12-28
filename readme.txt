@@ -87,6 +87,7 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 * Change: WhatsApp is shown on every screen size, not only on mobile, with the label "Send this"
 * Change: The share links open in a new tab instead of a popup window, without JavaScript
 * Change: On sites that never saved the Social settings, the X button now comes before Facebook, as in the settings screen
+* Change: The "version" option now replaces the number in `?ver=` with a hash instead of removing it, so browsers get the new files after an update. It also covers script modules and the admin
 * Fix: Setting the sharing buttons to "Disabled" now also turns off the automatic buttons. If you had saved it as disabled and still saw the buttons, you will no longer see them
 * Fix: The `[mct-social-share]` shortcode now works on sites that never saved the Social settings
 * Fix: Posts that print other posts in a loop show a single set of sharing buttons

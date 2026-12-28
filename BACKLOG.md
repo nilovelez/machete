@@ -54,7 +54,7 @@ Started on 2026-12-27: go through the Optimization module and drop what WordPres
 Studied on 2026-12-28.
 
 - Done for 5.5: "self_pingbacks".
-- Under discussion for 5.5: the "version" option should replace `?ver=` with a hash instead of removing it.
+- Done for 5.5: the "version" option replaces `?ver=` with a hash instead of removing it, on the frontend, login and admin, so that the URLs prefetched by the login screen match the admin ones.
 - For 5.6, to be decided: silence automatic emails and remove dashboard widgets.
 
 ## Publishing 5.5
