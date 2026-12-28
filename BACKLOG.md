@@ -62,7 +62,7 @@ Studied on 2026-12-28.
 Once Nilo has tested it:
 
 1. Update the screenshots of the Social settings, on the website (`docs/`) and in the SVN `assets/` folder.
-2. Merge `development` into `master`.
+2. Merge `development` into `master` (done on 2026-12-28; merge again if anything changes).
 3. Copy the release to the SVN `trunk/` and `tags/5.5`, removing `inc/social/js/`. Nilo commits it.
 4. Tag `v5.5` in git.
 5. Update and test the blueprint of the plugin directory preview (`assets/blueprints/blueprint.json`): it still uses WordPress 6.5 and the `kitchen-sink` extension bundle. Bring it to current versions, test it on Playground, and upload it to the SVN `assets/` folder.
