@@ -114,7 +114,7 @@
 							<li><strong>Shortlink:</strong> removes the shortlink URL from the header.</li>
 							<li><strong>Generator tags:</strong> removes the WordPress and WooCommerce generator meta tags, used by attackers to detect the WordPress version.</li>
 							<li><strong>Version strings:</strong> replaces the version number in the <code>?ver=</code> of styles and scripts with a hash, which still changes on every update.</li>
-							<li><strong>REST API discovery:</strong> removes the REST API link from the header and the HTTP headers. The REST API keeps working.</li>
+							<li><strong>REST API discovery:</strong> only hides the REST API link, in the page header and the HTTP headers, for all visitors. The REST API keeps working.</li>
 							<li><strong>oEmbed discovery:</strong> removes the oEmbed links. Other sites may no longer show your posts as embeds.</li>
 						</ul>
 						<h4>Feature cleanup <span class="badge badge-warning">Mostly safe</span></h4>
@@ -134,7 +134,7 @@
 						<h4>Optimization tweaks <span class="badge badge-danger">Handle with care</span></h4>
 						<ul>
 							<li><strong>Core AI support:</strong> disables all the WordPress core AI features.</li>
-							<li><strong>JSON API:</strong> removes the REST API links from the header and requires API consumers to be authenticated.</li>
+							<li><strong>REST API:</strong> requires authentication to use the REST API, and removes its links from the headers for visitors who are not logged in.</li>
 							<li><strong>XML-RPC:</strong> disables the XML-RPC interface.</li>
 							<li><strong>jQuery Migrate:</strong> removes the compatibility layer for old jQuery code from the frontend.</li>
 							<li><strong>Reduce JPEG quality:</strong> thumbnails are compressed to 72% instead of 82%. Originals are not touched.</li>

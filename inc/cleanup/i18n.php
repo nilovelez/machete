@@ -41,7 +41,7 @@ $this->cleanup_array['ver']              = array(
 );
 $this->cleanup_array['rest_discovery']   = array(
 	'title'       => __( 'rest_discovery', 'machete' ),
-	'description' => __( 'Remove the REST API discovery link from the header. The REST API keeps working.', 'machete' ),
+	'description' => __( 'Only hide the REST API link, both in the page header and in the HTTP headers, for all visitors. The REST API keeps working.', 'machete' ),
 );
 $this->cleanup_array['oembed_discovery'] = array(
 	'title'       => __( 'oembed_discovery', 'machete' ),
@@ -108,8 +108,8 @@ $this->tweaks_array['ai_support']        = array(
 	'description' => __( 'Disable all WordPress core AI support features.', 'machete' ),
 );
 $this->tweaks_array['json_api']          = array(
-	'title'       => __( 'JSON API', 'machete' ),
-	'description' => __( 'Remove the JSON-API links from page headers. Also require that API consumers be authenticated.', 'machete' ) . ' <br><span style="color: #d94f4f">' . __( 'May break plugins, headless frontends, and the block editor when not logged in. Test any integration that uses the REST API after enabling.', 'machete' ) . '</span>',
+	'title'       => __( 'REST API', 'machete' ),
+	'description' => __( 'Require authentication to use the REST API. Also remove the REST API and oEmbed links from page headers for visitors who are not logged in.', 'machete' ) . ' <br><span style="color: #d94f4f">' . __( 'May break plugins, headless frontends, and the block editor when not logged in. Test any integration that uses the REST API after enabling.', 'machete' ) . '</span>',
 );
 $this->tweaks_array['xmlrpc']            = array(
 	'title'       => __( 'XML-RPC', 'machete' ),

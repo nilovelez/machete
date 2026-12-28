@@ -100,6 +100,17 @@ if ( in_array( 'ver', $this->settings, true ) ) {
 	add_filter( 'script_module_loader_src', $machete_hash_version, 9999 );
 }
 
+// remove the REST API discovery link, both from the header and the HTTP headers.
+if ( in_array( 'rest_discovery', $this->settings, true ) && ! is_admin() ) {
+	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+}
+
+// remove the oEmbed discovery links.
+if ( in_array( 'oembed_discovery', $this->settings, true ) && ! is_admin() ) {
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+}
+
 // Disable login languages.
 if ( in_array( 'disable_login_langs', $this->settings, true ) && ! is_admin() ) {
 	add_filter( 'login_display_language_dropdown', '__return_false' );
@@ -255,17 +266,13 @@ if ( in_array( 'random_content', $this->settings, true ) ) {
 if ( in_array( 'ai_support', $this->settings, true ) ) {
 	add_filter( 'wp_supports_ai', '__return_false' );
 }
-// disable json api and remove link from header.
+// disable the REST API for visitors who are not logged in, and remove its links from the headers.
 if ( in_array( 'json_api', $this->settings, true ) ) {
 
-	if ( ! is_admin() ) {
+	if ( ! is_user_logged_in() ) {
 		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
-		remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 10 );
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
-		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
-	}
-	if ( ! is_user_logged_in() ) {
 		remove_action( 'rest_api_init', 'wp_oembed_register_route' );
 		add_filter( 'embed_oembed_discover', '__return_false' );
 		remove_filter( 'oembed_dataparse', 'wp_filter_oembed_result', 10 );
