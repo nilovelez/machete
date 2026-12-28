@@ -98,6 +98,15 @@ if ( in_array( 'ver', $this->settings, true ) ) {
 	add_filter( 'style_loader_src', $machete_hash_version, 9999 );
 	add_filter( 'script_loader_src', $machete_hash_version, 9999 );
 	add_filter( 'script_module_loader_src', $machete_hash_version, 9999 );
+
+	// Before WordPress 7.2, the login screen loads its files grouped, in URLs that skip the filters above.
+	add_action(
+		'login_init',
+		function () {
+			global $concatenate_scripts;
+			$concatenate_scripts = false; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		}
+	);
 }
 
 // remove the REST API discovery link, both from the header and the HTTP headers.
