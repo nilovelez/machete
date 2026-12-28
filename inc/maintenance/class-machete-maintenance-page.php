@@ -59,15 +59,15 @@ class MACHETE_MAINTENANCE_PAGE {
 		}
 
 		if ( ! $is_preview ) {
+			// filter_input( INPUT_SERVER ) returns null on some servers.
+			$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+
 			// Exit if a custom login page.
-			if ( preg_match(
-				'/wp\-login\.php|wp\-admin/i',
-				filter_input( INPUT_SERVER, 'REQUEST_URI' )
-			) > 0 ) {
+			if ( preg_match( '/wp\-login\.php|wp\-admin/i', $request_uri ) > 0 ) {
 				return false;
 			}
 			// Exit if in a custom recover password URL.
-			if ( wp_lostpassword_url() === home_url( filter_input( INPUT_SERVER, 'REQUEST_URI' ) ) ) {
+			if ( wp_lostpassword_url() === home_url( $request_uri ) ) {
 				return false;
 			}
 			// Exit if user is logged in.

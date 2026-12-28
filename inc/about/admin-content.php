@@ -53,6 +53,12 @@ if ( ! function_exists( 'is_woocommerce' ) && isset( $machete->modules['woocomme
 		?>
 		</div>
 
+		<h2><?php esc_html_e( 'External Modules', 'machete' ); ?></h2>
+
+		<div class="machete-module-list">
+			<?php require plugin_dir_path( __FILE__ ) . 'templates/share-block.php'; ?>
+		</div>
+
 
 
 	</div>

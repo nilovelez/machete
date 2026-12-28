@@ -3,8 +3,8 @@
  * Plugin Name: Machete
  * Plugin URI: https://machete.nilovelez.com
  * Description: Machete is a lean and simple suite of tools that makes WordPress development easier: cookie bar, tracking codes, custom code editor, header cleanup, post and page cloner
- * Version: 5.4.1
- * Requires at least: 5.9
+ * Version: 5.5
+ * Requires at least: 6.1
  * Requires PHP: 8.2
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MACHETE_VERSION', '5.4.1' );
+define( 'MACHETE_VERSION', '5.5' );
 
 $machete_get_upload_dir = wp_upload_dir();
 define( 'MACHETE_BASE_PATH', plugin_dir_path( __FILE__ ) );
@@ -80,6 +80,11 @@ foreach ( $machete->modules as $machete_module ) {
 		$machete_enabled_modules,
 		true
 	);
+}
+
+// Constants have to be defined before init.
+if ( $machete->modules['cleanup']->params['is_active'] ) {
+	$machete->modules['cleanup']->define_constants();
 }
 
 // Main init.

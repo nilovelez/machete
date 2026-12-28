@@ -13,27 +13,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 HEADER CLEANUP
 rsd_link
-wlwmanifest
 feed_links
 feed_generator
-next_prev
 shortlink
 wp_generator
 ver
-wp_resource_hints
+rest_discovery
+oembed_discovery
 
 FEATURE CLEANUP
 emojicons
 pdf_thumbnails
 limit_revisions
-slow_heartbeat
-comments_reply_feature
 empty_trash_soon
 capital_P_dangit
 medium_large_size
 1536x1536_size
 2048x2048_size
 comment_autolinks
+self_pingbacks
 random_content
 disable_login_langs
 disable_editor
@@ -42,11 +40,9 @@ OPTIMIZATION TWEAKS
 json_api
 xmlrpc
 jquery-migrate
-oembed_scripts
 jpeg_quality
 big_image_scaling
 gutenberg_css
-disable_global_css
 */
 
 
@@ -57,11 +53,6 @@ disable_global_css
 // remove really simple discovery link.
 if ( in_array( 'rsd_link', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'rsd_link' );
-}
-
-// remove wlwmanifest.xml (needed to support windows live writer).
-if ( in_array( 'wlwmanifest', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'wlwmanifest_link' );
 }
 
 // remove rss feed and exta feed links
@@ -82,12 +73,6 @@ if ( in_array( 'feed_generator', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'app_head', 'the_generator' );
 }
 
-// remove the next and previous post links.
-if ( in_array( 'next_prev', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'adjacent_posts_rel_link', 10, 0 );
-	remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10, 0 );
-}
-
 // remove the shortlink url from header.
 if ( in_array( 'shortlink', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'wp_shortlink_wp_head', 10, 0 );
@@ -99,33 +84,40 @@ if ( in_array( 'wp_generator', $this->settings, true ) && ! is_admin() ) {
 	remove_action( 'wp_head', 'wp_generator' );
 }
 
-// remove ver= after style and script links.
-if ( in_array( 'ver', $this->settings, true ) && ! is_admin() ) {
-	add_filter(
-		'style_loader_src',
-		function ( $src ) {
-			if ( strpos( $src, 'ver=' ) ) {
-				$src = remove_query_arg( 'ver', $src );
-			}
+// Replace the version in the ?ver= of styles and scripts with a hash, so it still changes on every update.
+// Also applied in the admin: since WordPress 7.2 the login screen prefetches admin files, and the URLs have to match.
+if ( in_array( 'ver', $this->settings, true ) ) {
+	$machete_hash_version = function ( $src ) {
+		if ( ! is_string( $src ) || ! preg_match( '/[?&]ver=([^&#]+)/', $src, $version ) ) {
 			return $src;
-		},
-		9999
-	);
-	add_filter(
-		'script_loader_src',
-		function ( $src ) {
-			if ( strpos( $src, 'ver=' ) ) {
-				$src = remove_query_arg( 'ver', $src );
-			}
-			return $src;
-		},
-		9999
+		}
+		// The address is part of the hash, so files with the same version don't share it.
+		$hash = substr( wp_hash( $version[1] . '|' . strtok( $src, '?' ) ), 0, 8 );
+		return preg_replace( '/([?&])ver=[^&#]+/', '${1}ver=' . $hash, $src, 1 );
+	};
+	add_filter( 'style_loader_src', $machete_hash_version, 9999 );
+	add_filter( 'script_loader_src', $machete_hash_version, 9999 );
+	add_filter( 'script_module_loader_src', $machete_hash_version, 9999 );
+
+	// Before WordPress 7.2, the login screen loads its files grouped, in URLs that skip the filters above.
+	add_action(
+		'login_init',
+		function () {
+			global $concatenate_scripts;
+			$concatenate_scripts = false; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		}
 	);
 }
 
-// remove s.w.org dns-prefetch.
-if ( in_array( 'wp_resource_hints', $this->settings, true ) && ! is_admin() ) {
-	remove_action( 'wp_head', 'wp_resource_hints', 2 );
+// remove the REST API discovery link, both from the header and the HTTP headers.
+if ( in_array( 'rest_discovery', $this->settings, true ) && ! is_admin() ) {
+	remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+	remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+}
+
+// remove the oEmbed discovery links.
+if ( in_array( 'oembed_discovery', $this->settings, true ) && ! is_admin() ) {
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 }
 
 // Disable login languages.
@@ -162,7 +154,7 @@ if ( in_array( 'emojicons', $this->settings, true ) ) {
 	}
 }
 
-if ( in_array( 'pdf_thumbnails', $this->settings, true ) && is_admin() ) {
+if ( in_array( 'pdf_thumbnails', $this->settings, true ) ) {
 	add_filter(
 		'fallback_intermediate_image_sizes',
 		function () {
@@ -171,57 +163,9 @@ if ( in_array( 'pdf_thumbnails', $this->settings, true ) && is_admin() ) {
 	);
 }
 
-if ( in_array( 'limit_revisions', $this->settings, true ) && is_admin() ) {
-	if ( defined( 'WP_POST_REVISIONS' ) && ( WP_POST_REVISIONS !== false ) ) {
-		add_filter(
-			'wp_revisions_to_keep',
-			function ( $num, $post ) {
-				$num  = null; // To prevent WPCS warning.
-				$post = null; // To prevent WPCS warning.
-				return 5;
-			},
-			10,
-			2
-		);
-	}
-}
-
-// Slow default heartbeat.
-if ( in_array( 'slow_heartbeat', $this->settings, true ) && is_admin() ) {
-	add_filter(
-		'heartbeat_settings',
-		function ( $settings ) {
-			$settings['interval'] = 60;
-			return $settings;
-		}
-	);
-}
-
-if ( in_array( 'comments_reply_feature', $this->settings, true ) && ! is_admin() ) {
-	// Only load the comment-reply.js when needed.
-	add_action(
-		'wp_print_scripts',
-		function () {
-			if ( is_singular() && ( get_option( 'thread_comments' ) === 1 ) && comments_open() && have_comments() ) {
-				wp_enqueue_script( 'comment-reply' );
-			} else {
-				wp_dequeue_script( 'comment-reply' );
-			}
-		},
-		100
-	);
-}
-
-// Empty trash sooner.
-if ( in_array( 'empty_trash_soon', $this->settings, true ) ) {
-	if ( ! defined( 'EMPTY_TRASH_DAYS' ) ) {
-		define( 'EMPTY_TRASH_DAYS', 7 );
-	}
-}
-
 // remove the capital_P_dangit filter.
 if ( in_array( 'capital_P_dangit', $this->settings, true ) ) {
-	foreach ( array( 'the_content', 'the_title', 'wp_title', 'comment_text' ) as $machete_filter ) {
+	foreach ( array( 'the_content', 'the_title', 'wp_title', 'document_title', 'comment_text', 'widget_text_content' ) as $machete_filter ) {
 		$machete_priority = has_filter( $machete_filter, 'capital_P_dangit' );
 		if ( false !== $machete_priority ) {
 			remove_filter( $machete_filter, 'capital_P_dangit', $machete_priority );
@@ -301,6 +245,23 @@ if ( in_array( 'comment_autolinks', $this->settings, true ) && ! is_admin() ) {
 	remove_filter( 'comment_text', 'make_clickable', 9 );
 }
 
+// Don't send pingbacks to this site when a post links to other posts of its own.
+if ( in_array( 'self_pingbacks', $this->settings, true ) ) {
+	add_action(
+		'pre_ping',
+		function ( &$links ) {
+			// Compare without the scheme, to also catch http links on https sites.
+			$home = preg_replace( '#^https?://#i', '', trailingslashit( home_url() ) );
+			foreach ( $links as $key => $link ) {
+				$address = preg_replace( '#^https?://#i', '', trailingslashit( $link ) );
+				if ( 0 === stripos( $address, $home ) ) {
+					unset( $links[ $key ] );
+				}
+			}
+		}
+	);
+}
+
 // disable the /random/ content redirect (WordPress 7.2). Also needed in the admin, where the rewrite rules are generated.
 if ( in_array( 'random_content', $this->settings, true ) ) {
 	add_filter( 'wp_enable_random_content_redirect', '__return_false' );
@@ -314,17 +275,13 @@ if ( in_array( 'random_content', $this->settings, true ) ) {
 if ( in_array( 'ai_support', $this->settings, true ) ) {
 	add_filter( 'wp_supports_ai', '__return_false' );
 }
-// disable json api and remove link from header.
+// disable the REST API for visitors who are not logged in, and remove its links from the headers.
 if ( in_array( 'json_api', $this->settings, true ) ) {
 
-	if ( ! is_admin() ) {
+	if ( ! is_user_logged_in() ) {
 		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
-		remove_action( 'wp_head', 'wp_oembed_add_discovery_links', 10 );
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
-		remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
-	}
-	if ( ! is_user_logged_in() ) {
 		remove_action( 'rest_api_init', 'wp_oembed_register_route' );
 		add_filter( 'embed_oembed_discover', '__return_false' );
 		remove_filter( 'oembed_dataparse', 'wp_filter_oembed_result', 10 );
@@ -377,20 +334,23 @@ if ( in_array( 'xmlrpc', $this->settings, true ) ) {
 	);
 }
 
-if ( in_array( 'jquery-migrate', $this->settings, true ) ) {
-	global $wp_scripts;
-	if ( ! empty( $wp_scripts->registered['jquery'] ) ) {
-		$wp_scripts->registered['jquery']->deps = array_diff(
-			$wp_scripts->registered['jquery']->deps,
-			array( 'jquery-migrate' )
-		);
-	}
-}
+// Remove jQuery Migrate from the frontend.
+if ( in_array( 'jquery-migrate', $this->settings, true ) && ! is_admin() ) {
+	$machete_remove_jquery_migrate = function ( $scripts ) {
+		if ( ! empty( $scripts->registered['jquery'] ) ) {
+			$scripts->registered['jquery']->deps = array_diff(
+				$scripts->registered['jquery']->deps,
+				array( 'jquery-migrate' )
+			);
+		}
+	};
 
-// Remove oEmbed Scripts.
-if ( in_array( 'oembed_scripts', $this->settings, true ) && ! is_admin() ) {
-	// Since WordPress 4.4, oEmbed is installed and available by default. WordPress assumes you’ll want to easily embed media like tweets and YouTube videos so includes the scripts as standard. If you don’t need oEmbed, you can remove it.
-	wp_deregister_script( 'wp-embed' );
+	// The default scripts may not be registered yet: since WordPress 6.5 they usually aren't at this point.
+	if ( did_action( 'wp_default_scripts' ) ) {
+		$machete_remove_jquery_migrate( wp_scripts() );
+	} else {
+		add_action( 'wp_default_scripts', $machete_remove_jquery_migrate );
+	}
 }
 
 if ( in_array( 'jpeg_quality', $this->settings, true ) ) {
@@ -419,23 +379,5 @@ if ( in_array( 'gutenberg_css', $this->settings, true ) ) {
 			wp_dequeue_style( 'wc-block-style' );              // WooCommerce.
 		},
 		100
-	);
-}
-
-if ( in_array( 'disable_global_css', $this->settings, true ) && ! is_admin() ) {
-	add_action(
-		'after_setup_theme',
-		function () {
-			// remove SVG and global styles.
-			remove_action( 'wp_enqueue_scripts', 'wp_enqueue_global_styles' );
-
-			// remove wp_footer actions which add's global inline styles.
-			remove_action( 'wp_footer', 'wp_enqueue_global_styles', 1 );
-
-			// remove render_block filters which adding unnecessary stuff.
-			remove_filter( 'render_block', 'wp_render_duotone_support' );
-			remove_filter( 'render_block', 'wp_restore_group_inner_container' );
-			remove_filter( 'render_block', 'wp_render_layout_support_flag' );
-		}
 	);
 }

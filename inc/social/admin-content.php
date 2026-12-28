@@ -14,11 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="wrap machete-wrap machete-section-wrap">
 	<div class="wp-header-end"></div><!-- admin notices go after .wp-header-end or .wrap>h2:first-child -->
 	<h1><?php $this->icon(); ?> <?php esc_html_e( 'Social Sharing Buttons', 'machete' ); ?></h1>
-	<p class="tab-description"><?php esc_html_e( 'Social sharing done the Machete way. The icons are made as a custom webfont embedded in a minified CSS file that only weighs 5.8KB. The sharing actions use each platform\'s native share URL.', 'machete' ); ?></p>
+	<p class="tab-description"><?php esc_html_e( 'Social sharing done the Machete way. The icons are inline SVG, with no icon font and no JavaScript. The sharing actions use each platform\'s native share URL.', 'machete' ); ?></p>
 	<?php $machete->admin_tabs( 'machete-social' ); ?>
 
 
-	<p class="tab-performance"><span><strong><i class="dashicons dashicons-clock"></i> <?php esc_html_e( 'Performance impact:', 'machete' ); ?></strong> <?php esc_html_e( 'This tool adds 6.1KB and a single database request to each page load.', 'machete' ); ?></span></p>
+	<p class="tab-performance"><span><strong><i class="dashicons dashicons-clock"></i> <?php esc_html_e( 'Performance impact:', 'machete' ); ?></strong> <?php echo wp_kses_post( __( 'This tool adds <abbr title="~2.8KB if GZipped">~7.2KB</abbr> and a single database request to each page load.', 'machete' ) ); ?></span></p>
+
+<?php $machete_share_block = $this->share_block_state(); ?>
+<?php if ( $machete_share_block['active'] ) { ?>
+	<div class="notice notice-warning inline"><p><?php esc_html_e( 'Social Share Block is active. If you use it in your templates, turn off the automatic positions below to avoid showing the buttons twice.', 'machete' ); ?></p></div>
+<?php } elseif ( $machete_share_block['supported'] && $machete_share_block['can'] ) { ?>
+	<div class="notice notice-info inline"><p><?php esc_html_e( 'Want to choose where the buttons go and how they look? Try Social Share Block.', 'machete' ); ?> <a href="<?php echo esc_url( $this->share_block_url() ); ?>"><?php esc_html_e( 'See the block', 'machete' ); ?></a></p></div>
+<?php } ?>
 
 <form id="mache-social-options" action="" method="POST">
 

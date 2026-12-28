@@ -37,45 +37,58 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 		);
 
 		$this->cleanup_array = array(
-			'rsd_link'          => array(),
-			'wlwmanifest'       => array(),
-			'feed_links'        => array(),
-			'feed_generator'    => array(),
-			'next_prev'         => array(),
-			'shortlink'         => array(),
-			'wp_generator'      => array(),
-			'ver'               => array(),
-			'wp_resource_hints' => array(),
+			'rsd_link'         => array(),
+			'feed_links'       => array(),
+			'feed_generator'   => array(),
+			'shortlink'        => array(),
+			'wp_generator'     => array(),
+			'ver'              => array(),
+			'rest_discovery'   => array(),
+			'oembed_discovery' => array(),
 		);
 
 		$this->optimize_array = array(
-			'emojicons'              => array(),
-			'pdf_thumbnails'         => array(),
-			'limit_revisions'        => array(),
-			'slow_heartbeat'         => array(),
-			'comments_reply_feature' => array(),
-			'empty_trash_soon'       => array(),
-			'capital_P_dangit'       => array(),
-			'medium_large_size'      => array(),
-			'1536x1536_size'         => array(),
-			'2048x2048_size'         => array(),
-			'comment_autolinks'      => array(),
-			'random_content'         => array(),
-			'disable_login_langs'    => array(),
-			'disable_editor'         => array(),
+			'emojicons'           => array(),
+			'pdf_thumbnails'      => array(),
+			'limit_revisions'     => array(),
+			'empty_trash_soon'    => array(),
+			'capital_P_dangit'    => array(),
+			'medium_large_size'   => array(),
+			'1536x1536_size'      => array(),
+			'2048x2048_size'      => array(),
+			'comment_autolinks'   => array(),
+			'self_pingbacks'      => array(),
+			'random_content'      => array(),
+			'disable_login_langs' => array(),
+			'disable_editor'      => array(),
 		);
 
 		$this->tweaks_array = array(
-			'ai_support'         => array(),
-			'json_api'           => array(),
-			'xmlrpc'             => array(),
-			'jquery-migrate'     => array(),
-			'oembed_scripts'     => array(),
-			'jpeg_quality'       => array(),
-			'big_image_scaling'  => array(),
-			'gutenberg_css'      => array(),
-			'disable_global_css' => array(),
+			'ai_support'        => array(),
+			'json_api'          => array(),
+			'xmlrpc'            => array(),
+			'jquery-migrate'    => array(),
+			'jpeg_quality'      => array(),
+			'big_image_scaling' => array(),
+			'gutenberg_css'     => array(),
 		);
+	}
+	/**
+	 * Defines the WordPress constants changed by some options.
+	 * Must run while the plugins are loading: WordPress sets their defaults right after plugins_loaded.
+	 */
+	public function define_constants() {
+		$this->read_settings();
+
+		// Empty trash sooner.
+		if ( in_array( 'empty_trash_soon', $this->settings, true ) && ! defined( 'EMPTY_TRASH_DAYS' ) ) {
+			define( 'EMPTY_TRASH_DAYS', 7 );
+		}
+
+		// Limit post revisions.
+		if ( in_array( 'limit_revisions', $this->settings, true ) && ! defined( 'WP_POST_REVISIONS' ) ) {
+			define( 'WP_POST_REVISIONS', 5 );
+		}
 	}
 	/**
 	 * Executes code related to the front-end.
@@ -133,7 +146,7 @@ class MACHETE_CLEANUP_MODULE extends MACHETE_MODULE {
 			array_keys( $this->optimize_array ),
 			array_keys( $this->tweaks_array )
 		);
-		$options       = array_intersect( $options, $valid_options );
+		$options       = array_values( array_intersect( $options, $valid_options ) );
 
 		if ( count( $options ) > 0 ) {
 			$num_options = count( $options );

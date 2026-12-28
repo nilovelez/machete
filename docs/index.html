@@ -109,26 +109,24 @@
 						<h4>Header cleanup <span class="badge badge-safe">Completely safe</span></h4>
 						<ul>
 							<li><strong>RSD:</strong> removes the Really Simple Discovery links, used for automatic pingbacks.</li>
-							<li><strong>WLW:</strong> removes the link to <code>wlwmanifest.xml</code>, only needed by Windows Live Writer.</li>
 							<li><strong>Feed links:</strong> removes the automatic RSS links. Feeds still work.</li>
 							<li><strong>Feed generator:</strong> removes the generator tag from RSS feeds.</li>
-							<li><strong>Adjacent posts:</strong> removes the next and previous post links from the header.</li>
 							<li><strong>Shortlink:</strong> removes the shortlink URL from the header.</li>
 							<li><strong>Generator tags:</strong> removes the WordPress and WooCommerce generator meta tags, used by attackers to detect the WordPress version.</li>
-							<li><strong>Version strings:</strong> removes the <code>?ver=</code> query string from styles and scripts.</li>
-							<li><strong>DNS prefetch:</strong> removes the <code>dns-prefetch</code> links from the header.</li>
+							<li><strong>Version strings:</strong> replaces the version number in the <code>?ver=</code> of styles and scripts with a hash, which still changes on every update.</li>
+							<li><strong>REST API discovery:</strong> only hides the REST API link, in the page header and the HTTP headers, for all visitors. The REST API keeps working.</li>
+							<li><strong>oEmbed discovery:</strong> removes the oEmbed links. Other sites may no longer show your posts as embeds.</li>
 						</ul>
 						<h4>Feature cleanup <span class="badge badge-warning">Mostly safe</span></h4>
 						<ul>
 							<li><strong>Emojis:</strong> removes the emoji styles and scripts from the header, RSS, emails and the editor.</li>
 							<li><strong>PDF thumbnails:</strong> stops WordPress from making a thumbnail of every PDF you upload.</li>
 							<li><strong>Limit post revisions:</strong> keeps only 5 revisions per post, unless <code>WP_POST_REVISIONS</code> is already defined.</li>
-							<li><strong>Slow heartbeat:</strong> the editor checks in every 60 seconds instead of every 15.</li>
-							<li><strong>Comment reply script:</strong> loads <code>comment-reply.js</code> only when it is needed.</li>
 							<li><strong>Empty trash every week:</strong> instead of every 30 days.</li>
 							<li><strong>capital_P_dangit:</strong> stops WordPress from rewriting “Wordpress” as “WordPress” in every title, content and comment.</li>
 							<li><strong>medium_large, 1536x1536 and 2048x2048 thumbnails:</strong> each image size can be disabled on its own.</li>
 							<li><strong>No comment autolinks:</strong> URLs in comments are no longer turned into links, a favorite of spammers.</li>
+							<li><strong>No self-pingbacks:</strong> no pingbacks to your own site when you link to your own posts.</li>
 							<li><strong>Random content redirect:</strong> disables the <code>/random/</code> URLs added in WordPress 7.2, which run a slow random query on every visit.</li>
 							<li><strong>Login languages:</strong> hides the language switcher on the login screen.</li>
 							<li><strong>Plugin and theme editor:</strong> disables a mostly useless tool that can be very dangerous in the wrong hands.</li>
@@ -136,14 +134,12 @@
 						<h4>Optimization tweaks <span class="badge badge-danger">Handle with care</span></h4>
 						<ul>
 							<li><strong>Core AI support:</strong> disables all the WordPress core AI features.</li>
-							<li><strong>JSON API:</strong> removes the REST API links from the header and requires API consumers to be authenticated.</li>
+							<li><strong>REST API:</strong> requires authentication to use the REST API, and removes its links from the headers for visitors who are not logged in.</li>
 							<li><strong>XML-RPC:</strong> disables the XML-RPC interface.</li>
 							<li><strong>jQuery Migrate:</strong> removes the compatibility layer for old jQuery code from the frontend.</li>
-							<li><strong>oEmbed scripts:</strong> removes oEmbed if you don’t embed content from other sites.</li>
 							<li><strong>Reduce JPEG quality:</strong> thumbnails are compressed to 72% instead of 82%. Originals are not touched.</li>
 							<li><strong>Big image scaling:</strong> stops WordPress from making a 2560px copy of huge uploads.</li>
 							<li><strong>Block editor CSS:</strong> removes the block stylesheets from the frontend.</li>
-							<li><strong>Global CSS:</strong> removes the inline global styles and block-support CSS.</li>
 						</ul>
 					</div>
 				</article>
@@ -194,7 +190,7 @@
 				<article class="module" id="social">
 					<div class="module-text">
 						<h3>Social Sharing Buttons</h3>
-						<p>Social sharing done the Machete way: no bloat, no extra JavaScript libraries and no API calls. The icons are a custom webfont embedded in a minified CSS file that only weighs 5.8&nbsp;KB, and the buttons use each platform’s native share URL.</p>
+						<p>Social sharing done the Machete way: no bloat, no JavaScript and no API calls. The icons are inline SVG, with no icon font, and the buttons use each platform’s native share URL.</p>
 					</div>
 					<img class="module-screen" src="img/screens/social.png" alt="The Social Sharing settings screen" width="1280" height="720" loading="lazy">
 				</article>

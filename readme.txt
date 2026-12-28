@@ -3,9 +3,9 @@ Contributors: nilovelez
 Donate link: https://ko-fi.com/nilovelez
 Tags: optimization, cookies, analytics, maintenance, clone
 Requires PHP: 8.2
-Requires at least: 5.9
+Requires at least: 6.1
 Tested up to: 7.2
-Stable tag: 5.4.1
+Stable tag: 5.5
 License: WTFPL
 License URI: http://www.wtfpl.net/txt/copying/
 
@@ -37,7 +37,7 @@ The maintenance mode that ships with WordPress is just a basic lock-down that is
 Adds a "duplicate" link to post, page and most post types lists. Also adds "copy to new draft" function to the post editor.
 
 = Social Sharing Buttons =
-Social sharing done the Machete way. The icons are made as a custom webfont embedded in a minified CSS file that only weighs 5.8KB. The sharing actions use each platform's native share URL.
+Social sharing done the Machete way. The icons are inline SVG, with no icon font and no JavaScript. The sharing actions use each platform's native share URL.
 
 = WooCommerce Utils =
 WooCommerce was designed to work for every possible use case, but that often leads to unexpected behavior. These simple fixes can improve the WooCommerce user experience by making it behave as clients expect.
@@ -76,6 +76,38 @@ Like it or not, the WordPress Block Editor (codenamed Gutenberg) is here to stay
 7. Options WooCommerce should have
 
 == Changelog ==
+
+= 5.5 =
+* New: The social sharing buttons have a new look, the same as the Machete Social Share Block plugin, with inline SVG icons instead of the icon font. If your own CSS changes the icons through `a:before`, or selects the links by `data-network`, you will need to update it
+* New: The sharing buttons share the post title on X, WhatsApp and Pinterest
+* New: A card in the modules panel and a notice in the Social settings point to the Machete Social Share Block plugin
+* New: Header cleanup options to remove the REST API and the oEmbed discovery links without disabling the REST API
+* New: Feature cleanup option to stop WordPress from sending pingbacks to your own site
+* Change: Machete now requires WordPress 6.1 or later, the first version compatible with PHP 8.2
+* Change: WhatsApp is shown on every screen size, not only on mobile, with the label "Send this"
+* Change: The share links open in a new tab instead of a popup window, without JavaScript
+* Change: On sites that never saved the Social settings, the X button now comes before Facebook, as in the settings screen
+* Change: The "version" option now replaces the number in `?ver=` with a hash instead of removing it, so browsers get the new files after an update. It also covers script modules and the admin
+* Change: The "JSON API" option is now called "REST API", and logged in users keep its links in the page header
+* Fix: Setting the sharing buttons to "Disabled" now also turns off the automatic buttons. If you had saved it as disabled and still saw the buttons, you will no longer see them
+* Fix: The `[mct-social-share]` shortcode now works on sites that never saved the Social settings
+* Fix: Posts that print other posts in a loop show a single set of sharing buttons
+* Fix: The shortcode is styled wherever it is used
+* Fix: The maintenance and coming soon modes no longer log a PHP deprecation notice, and keep the admin and lost password pages open on servers where `filter_input()` can't read the request
+* Fix: The Machete icon in the admin menu no longer shows black while the page loads
+* Fix: The option to remove jQuery Migrate works again on WordPress 6.5 or later
+* Fix: "Empty trash every week" now works. If you had it enabled, items that have been in the trash for more than 7 days will be permanently deleted
+* Fix: "Limit Post Revisions" now also applies when saving from the block editor, and no longer overrides your own `WP_POST_REVISIONS` value
+* Fix: The PDF thumbnails option now also applies to uploads from the block editor
+* Fix: The capital_P_dangit option now also applies to the browser tab title and to text widgets
+* Fix: Saving the optimization options with an unknown value no longer logs a PHP warning
+* Removed: The "Disable Global CSS" option, which had no effect
+* Removed: The "Remove oEmbed Scripts" option. Since WordPress 5.9 the script is only loaded on pages that embed a WordPress post
+* Removed: The "Slow Heartbeat" option, which had no effect: the editor screens set their own interval
+* Removed: The "JS Comment reply" option, which removed the script even when it was needed. Themes already load it only when needed
+* Removed: The "WLW" option, as WordPress no longer adds that link since 6.3
+* Removed: The "adjacent_posts" option, which had no effect
+* Removed: The "dns-prefetch" option, which only removed the hints added by themes and plugins, and could make pages slower
 
 = 5.4.1 =
 * Checked for compatibility with WordPress 7.2
