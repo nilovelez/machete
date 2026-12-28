@@ -1,8 +1,6 @@
 # Status
 
-Version 5.5 is finished and merged into `master`, not published on WordPress.org yet: new look and fixes for the social sharing buttons, a review of every Optimization option (broken ones fixed, useless ones removed), new options for self-pingbacks and the REST API and oEmbed discovery links, and the "version" option now hashes `?ver=` instead of removing it. It requires PHP 8.2 and WordPress 6.1; `changelog.md` lists every change. Next: publish it in the next session, following "Publishing 5.5" in `BACKLOG.md`.
-
-Version 5.4.1 is the one published on the WordPress.org plugin directory (SVN r3880242, `tags/5.4.1`; git tag `v5.4.1`): tested up to WordPress 7.2, numbered slugs for cloned posts, "Defer all scripts" only on the frontend (not the admin or wp-login.php), and admin scripts rewritten without jQuery. Plugin Check on the 5.4.1 zip: no errors, the same 20 direct-query warnings. It requires PHP 8.2 and WordPress 5.9. The plugin website is a one-page static site in `docs/`, deployed by `.github/workflows/pages.yml` to GitHub Pages at https://machete.nilovelez.com/ whenever `docs/` changes on master (machetewp.com is being retired). Still pending: enable Enforce HTTPS in the Pages settings (needs a repo admin).
+Version 5.5 is published on the WordPress.org plugin directory (SVN r3899108, `tags/5.5`; git tag `v5.5`): new look and fixes for the social sharing buttons, a review of every Optimization option, new options for self-pingbacks and the REST API and oEmbed discovery links, and `?ver=` hashed instead of removed. It requires PHP 8.2 and WordPress 6.1, and is tested up to 7.2; the directory preview blueprint uses the latest WordPress. Next: the items in `BACKLOG.md` (ideas for 5.6 and the Spanish screenshots). The plugin website is a one-page static site in `docs/`, deployed by `.github/workflows/pages.yml` to GitHub Pages at https://machete.nilovelez.com/ whenever `docs/` changes on master (machetewp.com is being retired). Still pending: enable Enforce HTTPS in the Pages settings (needs a repo admin).
 
 Notes:
 
@@ -12,6 +10,8 @@ Notes:
 ## Log
 
 Newest entries first. One per work session, brief.
+
+- 2026-12-29: Released 5.5 to WordPress.org (SVN r3899108) and tagged `v5.5`. The published zip matches the tag. Retook the Optimization and Social screenshots, updated the preview blueprint and the website.
 
 - 2026-12-28: Finished 5.5 and merged it into `master`: social sharing module, review of the Optimization options, two ideas taken from DietPress (self-pingbacks, hashed `?ver=`). Tested on WordPress 6.1 to 7.2 (multisite not tested). Plugin Check: no errors, the same 20 warnings. Known limit: `install.php` and `upgrade.php` still show versions, as WordPress loads no plugins there. To be decided for 5.6: silencing automatic emails and removing dashboard widgets.
 
